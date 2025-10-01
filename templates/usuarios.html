@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Usuarios | Panel de Administración</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/static/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-header-bg: #fff;
+      --color-primary: #f7b104;
+      --color-primary-light: #f9c94d;
+      --color-text-primary: #222;
+      --color-text-secondary: #555;
+      --color-border-primary: #f7b104cc;
+      --color-success: #28a745;
+      --color-danger: #dc3545;
+      --color-warning: #ffc107;
+      --font-body: 'Inter', sans-serif;
+      --border-radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--color-header-bg);
+      border-bottom: 3px solid var(--color-primary);
+      padding: 24px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header > div {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      height: 64px;
+      cursor: pointer;
+      transition: transform var(--transition);
+      border-radius: 8px;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    nav.menu-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    nav.menu-buttons button {
+      background: transparent;
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav.menu-buttons button:hover {
+      background-color: var(--color-primary);
+      color: #222;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-primary);
+      text-align: center;
+      justify-content: center;
+    }
+
+    .users-container {
+      background: #fff;
+      border-radius: var(--border-radius);
+      padding: 32px;
+      box-shadow: 0 0 12px var(--color-border-primary);
+      border: 2px solid var(--color-border-primary);
+      margin-bottom: 24px;
+    }
+
+    .users-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .users-header h2 {
+      margin: 0;
+      color: var(--color-primary);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      background: var(--color-primary);
+      color: #222;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn:hover {
+      background: var(--color-primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(247, 177, 4, 0.3);
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+
+    .btn-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .users-table th,
+    .users-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .users-table th {
+      background: var(--color-primary-light);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .users-table tbody tr {
+      transition: all var(--transition);
+    }
+
+    .users-table tbody tr:hover {
+      background: #f8f9fa;
+      transform: scale(1.01);
+    }
+
+    .users-table tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .users-table tbody tr:nth-child(even):hover {
+      background: #f8f9fa;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .role-admin {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .role-user {
+      background: #cce7ff;
+      color: #004085;
+      border: 1px solid #b3d7ff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 3px solid var(--color-primary);
+      transform: scale(0.9);
+      animation: modalSlideIn 0.3s ease-out forwards;
+    }
+
+    @keyframes modalSlideIn {
+      from { transform: scale(0.8) translateY(-20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal h3 {
+      color: var(--color-primary);
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--color-border-primary);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all var(--transition);
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 6px var(--color-primary-light);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .btn-cancel {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-cancel:hover {
+      background: #5a6268;
+      box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .alert-warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid var(--color-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--color-text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: var(--color-border-primary);
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+
+    @media (max-width: 768px) {
+      header > div {
+        padding: 0 20px;
+      }
+      
+      main {
+        padding: 24px 16px;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .users-container {
+        padding: 20px;
+      }
+      
+      .users-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .users-table {
+        font-size: 14px;
+      }
+      
+      .users-table th,
+      .users-table td {
+        padding: 12px 8px;
+      }
+      
+      .actions {
+        flex-direction: column;
+        gap: 4px;
+      }
+      
+      .modal-content {
+        padding: 24px;
+        margin: 20px;
+      }
+      
+      .modal-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <img src="/static/logo.png" alt="Black Dog" class="logo" onclick="location.href='/index'" />
+      <nav class="menu-buttons">
+        <button onclick="location.href='/index'"><i class="fas fa-home"></i> Inicio</button>
+        <button onclick="location.href='/txt'"><i class="fas fa-file-import"></i> TXT</button>
+        <button onclick="location.href='/ajustes'"><i class="fas fa-sliders-h"></i> Ajustes</button>
+        <button onclick="location.href='/logout'"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1><i class="fas fa-users-cog"></i> Gestión de Usuarios</h1>
+
+    <div id="alerts-container"></div>
+
+    <div class="users-container">
+      <div class="users-header">
+        <h2><i class="fas fa-users"></i> Lista de Usuarios</h2>
+        <button class="btn" onclick="openAddUserModal()">
+          <i class="fas fa-user-plus"></i> Agregar Usuario
+        </button>
+      </div>
+
+      <div id="users-table-container">
+        <div class="loading">
+          <div class="spinner"></div> Cargando usuarios...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Agregar Usuario -->
+  <div id="addUserModal" class="modal">
+    <div class="modal-content">
+      <h3><i class="fas fa-user-plus"></i> Agregar Nuevo Usuario</h3>
+      <form id="addUserForm">
+        <div class="form-group">
+          <label for="newUsername">Nombre de Usuario</label>
+          <input type="text" id="newUsername" name="username" required 
+                 placeholder="Ej: juan_bd" pattern="[a-zA-Z0-9_]+" 
+                 title="Solo letras, números y guiones bajos">
+        </div>
+        <div class="form-group">
+          <label for="newPassword">Contraseña</label>
+          <input type="password" id="newPassword" name="password" required 
+                 minlength="4" placeholder="Mínimo 4 caracteres">
+        </div>
+        <div class="form-group">
+          <label for="newRole">Rol</label>
+          <select id="newRole" name="role" required>
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-cancel" onclick="closeAddUserModal()">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+          <button type="submit" class="btn btn-success">
+            <i class="fas fa-check"></i> Crear Usuario
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirmar Eliminación -->
+  <div id="deleteUserModal" class="modal">
+    <div class="modal-content">
+      <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h3>
+      <p>¿Estás seguro de que deseas eliminar al usuario <strong id="deleteUsername"></strong>?</p>
+      <p><small>Esta acción no se puede deshacer.</small></p>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-cancel" onclick="closeDeleteUserModal()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        <button type="button" class="btn btn-danger" onclick="confirmDeleteUser()">
+          <i class="fas fa-trash"></i> Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUserToDelete = null;
+    let usersData = {};
+
+    // Cargar usuarios al iniciar
+    document.addEventListener('DOMContentLoaded', loadUsers);
+
+    async function loadUsers() {
+      try {
+        const response = await fetch('/api/usuarios');
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        usersData = data.users;
+        renderUsersTable();
+        
+      } catch (error) {
+        console.error('Error cargando usuarios:', error);
+        showAlert('Error cargando usuarios: ' + error.message, 'error');
+        renderEmptyState();
+      }
+    }
+
+    function renderUsersTable() {
+      const container = document.getElementById('users-table-container');
+      
+      if (Object.keys(usersData).length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      let tableHTML = `
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th><i class="fas fa-user"></i> Usuario</th>
+              <th><i class="fas fa-shield-alt"></i> Rol</th>
+              <th><i class="fas fa-calendar"></i> Creado</th>
+              <th><i class="fas fa-cogs"></i> Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      Object.entries(usersData).forEach(([username, userData]) => {
+        const roleClass = userData.role === 'admin' ? 'role-admin' : 'role-user';
+        const roleIcon = userData.role === 'admin' ? 'fas fa-crown' : 'fas fa-user';
+        const isProtected = ['admin', 'tristan_bd'].includes(username);
+        const isCurrentUser = username === '{{ current_user }}';
+
+        tableHTML += `
+          <tr>
+            <td>
+              <strong>${username}</strong>
+              ${isCurrentUser ? '<small style="color: var(--color-primary);">(tú)</small>' : ''}
+              ${isProtected ? '<small style="color: var(--color-warning);"><i class="fas fa-lock"></i> protegido</small>' : ''}
+            </td>
+            <td>
+              <span class="role-badge ${roleClass}">
+                <i class="${roleIcon}"></i>
+                ${userData.role === 'admin' ? 'Administrador' : 'Usuario'}
+              </span>
+            </td>
+            <td>${userData.created || 'N/A'}</td>
+            <td>
+              <div class="actions">
+                ${!isProtected && !isCurrentUser ? `
+                  <select onchange="changeUserRole('${username}', this.value)" 
+                          style="padding: 4px 8px; border-radius: 4px; border: 1px solid var(--color-border-primary);">
+                    <option value="user" ${userData.role === 'user' ? 'selected' : ''}>Usuario</option>
+                    <option value="admin" ${userData.role === 'admin' ? 'selected' : ''}>Admin</option>
+                  </select>
+                ` : ''}
+                ${!isProtected && !isCurrentUser ? `
+                  <button class="btn btn-danger btn-sm" onclick="openDeleteUserModal('${username}')">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = tableHTML;
+    }
+
+    function renderEmptyState() {
+      const container = document.getElementById('users-table-container');
+      container.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-users-slash"></i>
+          <h3>No hay usuarios</h3>
+          <p>Agrega tu primer usuario para comenzar.</p>
+        </div>
+      `;
+    }
+
+    function openAddUserModal() {
+      document.getElementById('addUserModal').classList.add('active');
+      document.getElementById('newUsername').focus();
+    }
+
+    function closeAddUserModal() {
+      document.getElementById('addUserModal').classList.remove('active');
+      document.getElementById('addUserForm').reset();
+    }
+
+    function openDeleteUserModal(username) {
+      currentUserToDelete = username;
+      document.getElementById('deleteUsername').textContent = username;
+      document.getElementById('deleteUserModal').classList.add('active');
+    }
+
+    function closeDeleteUserModal() {
+      currentUserToDelete = null;
+      document.getElementById('deleteUserModal').classList.remove('active');
+    }
+
+    async function addUser(event) {
+      event.preventDefault();
+      
+      const formData = new FormData(event.target);
+      const userData = {
+        username: formData.get('username'),
+        password: formData.get('password'),
+        role: formData.get('role')
+      };
+
+      try {
+        const response = await fetch('/api/usuarios', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          showAlert('Usuario creado correctamente', 'success');
+          closeAddUserModal();
+          loadUsers(); // Recargar lista
+        } else {
+          showAlert(result.error || 'Error creando usuario', 'error');
+        }
+
+      } catch (error) {
+        console.error('Error agregando usuario:', error);
+        showAlert('Error de conexión al agregar usuario', 'error');
+      }
+    }
+
+    async function confirmDeleteUser() {
+      if (!currentUserToDelete) return;
+
+      try {
+        const response = await fetch(`/api/usuarios/${currentUserToDelete}`, {
+          method: 'DELETE'
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          showAlert('Usuario eliminado correctamente', 'success');
+          closeDeleteUserModal();
+          loadUsers(); // Recargar lista
+        } else {
+          showAlert(result.error || 'Error eliminando usuario', 'error');
+        }
+
+      } catch (error) {
+        console.error('Error eliminando usuario:', error);
+        showAlert('Error de conexión al eliminar usuario', 'error');
+      }
+    }
+
+    async function changeUserRole(username, newRole) {
+      try {
+        const response = await fetch(`/api/usuarios/${username}/role`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ role: newRole })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          showAlert('Rol actualizado correctamente', 'success');
+          loadUsers(); // Recargar lista
+        } else {
+          showAlert(result.error || 'Error actualizando rol', 'error');
+          loadUsers(); // Recargar para revertir cambio visual
+        }
+
+      } catch (error) {
+        console.error('Error cambiando rol:', error);
+        showAlert('Error de conexión al cambiar rol', 'error');
+        loadUsers(); // Recargar para revertir cambio visual
+      }
+    }
+
+    function showAlert(message, type) {
+      const container = document.getElementById('alerts-container');
+      const alertId = 'alert-' + Date.now();
+      
+      const alertHTML = `
+        <div id="${alertId}" class="alert alert-${type}">
+          <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+          ${message}
+        </div>
+      `;
+      
+      container.insertAdjacentHTML('beforeend', alertHTML);
+      
+      // Auto-remove después de 5 segundos
+      setTimeout(() => {
+        const alertElement = document.getElementById(alertId);
+        if (alertElement) {
+          alertElement.remove();
+        }
+      }, 5000);
+    }
+
+    // Event listeners
+    document.getElementById('addUserForm').addEventListener('submit', addUser);
+
+    // Cerrar modales con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAddUserModal();
+        closeDeleteUserModal();
+      }
+    });
+
+    // Cerrar modales haciendo clic fuera
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

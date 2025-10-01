@@ -1,0 +1,42 @@
+{
+  "admin": {
+    "password": "admin",
+    "role": "admin"
+  },
+  "seria_bd": {
+    "password": "A1b2C3d4",
+    "role": "user"
+  },
+  "ricardo_bd": {
+    "password": "E5f6G7h8",
+    "role": "user"
+  },
+  "angie_bd": {
+    "password": "I9j0K1l2",
+    "role": "user"
+  },
+  "daniel_bd": {
+    "password": "M3n4O5p6",
+    "role": "user"
+  },
+  "hernan_bd": {
+    "password": "Q7r8S9t0",
+    "role": "user"
+  },
+  "luis_bd": {
+    "password": "U1v2W3x4",
+    "role": "user"
+  },
+  "tristan_bd": {
+    "password": "Y5z6A7b8",
+    "role": "admin"
+  },
+  "yesi_bd": {
+    "password": "C9d0E1f2",
+    "role": "user"
+  },
+  "roman_bd": {
+    "password": "G3h4I5j6",
+    "role": "user"
+  }
+}

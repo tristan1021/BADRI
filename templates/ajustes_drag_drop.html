@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Tiendas y Rutas - Black Dog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" href="/static/favicon.png" type="image/png" />
+  
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-header-bg: #fff;
+      --color-primary: #f7b104;
+      --color-primary-light: #f9c94d;
+      --color-primary-dark: #e6a000;
+      --color-text-primary: #222;
+      --color-text-secondary: #555;
+      --color-border-primary: #f7b104cc;
+      --color-success: #28a745;
+      --color-warning: #ffc107;
+      --color-danger: #dc3545;
+      --font-body: 'Inter', sans-serif;
+      --border-radius: 14px;
+      --transition: 0.3s ease;
+      --shadow-light: 0 2px 8px rgba(247, 177, 4, 0.1);
+      --shadow-hover: 0 4px 16px rgba(247, 177, 4, 0.2);
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      background: var(--color-header-bg);
+      border-bottom: 3px solid var(--color-primary);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      box-shadow: var(--shadow-light);
+      z-index: 100;
+    }
+
+    header > div {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      height: 64px;
+      cursor: pointer;
+      transition: transform var(--transition);
+      border-radius: 8px;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    nav.menu-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    nav.menu-buttons button {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav.menu-buttons button:hover {
+      background-color: var(--color-primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      width: 100%;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      color: var(--color-primary);
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .subtitle {
+      color: var(--color-text-secondary);
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    /* Drag and Drop Styles */
+    .routes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .route-zone {
+      background: white;
+      border: 3px solid var(--color-border-primary);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      min-height: 300px;
+      position: relative;
+      transition: all var(--transition);
+    }
+
+    .route-zone.drag-over {
+      border-color: var(--color-success);
+      background: rgba(40, 167, 69, 0.05);
+      transform: scale(1.02);
+    }
+
+    .route-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--color-primary-light);
+    }
+
+    .route-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .route-name {
+      background: transparent;
+      border: none;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      outline: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background var(--transition);
+    }
+
+    .route-name:hover, .route-name:focus {
+      background: rgba(247, 177, 4, 0.1);
+    }
+
+    .store-count {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    .route-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-small:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #c82333;
+      transform: translateY(-1px);
+    }
+
+    .stores-dropzone {
+      min-height: 200px;
+      border: 2px dashed transparent;
+      border-radius: 12px;
+      padding: 16px;
+      transition: all var(--transition);
+    }
+
+    .stores-dropzone.drag-over {
+      border-color: var(--color-success);
+      background: rgba(40, 167, 69, 0.05);
+    }
+
+    .store-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: move;
+      transition: all var(--transition);
+      position: relative;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .store-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary-light);
+    }
+
+    .store-card.dragging {
+      opacity: 0.5;
+      transform: rotate(5deg) scale(1.05);
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .store-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .store-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drag-handle {
+      color: var(--color-text-secondary);
+      font-size: 1.2rem;
+      cursor: grab;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .store-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .store-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .size-badge.size-grande {
+      background: rgba(40, 167, 69, 0.1);
+      color: var(--color-success);
+    }
+
+    .size-badge.size-chica {
+      background: rgba(255, 193, 7, 0.1);
+      color: var(--color-warning);
+    }
+
+    .clinic-badge {
+      background: rgba(52, 144, 220, 0.1);
+      color: #3490dc;
+    }
+
+    .store-config {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .store-size-select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      background: white;
+    }
+
+    /* Controls */
+    .route-controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-secondary {
+      background: var(--color-text-secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+
+    .control-label {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-icon {
+      color: var(--color-primary);
+      cursor: help;
+      position: relative;
+    }
+
+    .tooltip {
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      z-index: 1000;
+    }
+
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #333 transparent transparent transparent;
+    }
+
+    .help-icon:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* Status Messages */
+    .status-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 300px;
+    }
+
+    .status-message.show {
+      transform: translateX(0);
+    }
+
+    .status-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .status-error {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .routes-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .route-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      
+      main {
+        padding: 24px 16px;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <img src="/static/logo.png" alt="Black Dog" class="logo" onclick="location.href='/index'" />
+      <nav class="menu-buttons">
+        <button onclick="location.href='/ajustes'">
+          <i class="fas fa-sliders-h"></i> Configuración Completa
+        </button>
+        <button onclick="location.href='/index'">
+          <i class="fas fa-home"></i> Inicio
+        </button>
+        <button onclick="location.href='/logout'">
+          <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1><i class="fas fa-route"></i> Gestión de Rutas de Distribución</h1>
+      <p class="subtitle">Arrastra las tiendas entre rutas para reorganizar la distribución y configura sus propiedades</p>
+    </div>
+
+    <div id="routes-management">
+      <div class="control-label">
+        <i class="fas fa-info-circle"></i>
+        Organización Dinámica de Rutas
+        <i class="fas fa-question-circle help-icon">
+          <span class="tooltip">Arrastra y suelta las tiendas para reorganizar las rutas. Los cambios se guardan automáticamente.</span>
+        </i>
+      </div>
+      <p style="color: var(--color-text-secondary); margin-bottom: 20px;">
+        🚀 <strong>Funcionalidad Interactive:</strong> Puedes arrastrar las tiendas entre rutas, crear nuevas rutas, y configurar el tamaño y servicios de cada tienda.
+      </p>
+      
+      <!-- Controles de rutas -->
+      <div class="route-controls">
+        <button type="button" class="btn btn-primary" onclick="createNewRoute()">
+          <i class="fas fa-plus"></i> Nueva Ruta
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="resetRoutes()">
+          <i class="fas fa-undo"></i> Restaurar Rutas Originales
+        </button>
+        <button type="button" class="btn btn-primary" onclick="saveConfiguration()">
+          <i class="fas fa-save"></i> Guardar Configuración
+        </button>
+      </div>
+
+      <!-- Contenedor de rutas -->
+      <div class="routes-container" id="routes-container">
+        <!-- Las rutas se cargarán dinámicamente con JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Status Messages -->
+  <div id="status-message" class="status-message">
+    <i class="fas fa-check-circle"></i>
+    <span id="status-text">Configuración guardada correctamente</span>
+  </div>
+
+  <script>
+    // Configuración inicial de rutas y tiendas (se cargará desde el servidor)
+    let routesConfig = {};
+    let storesConfig = {};
+    let clinicaSettings = {};
+
+    // Estado global para drag and drop
+    let draggedStore = null;
+    let draggedFromRoute = null;
+
+    // Inicializar la aplicación
+    document.addEventListener('DOMContentLoaded', function() {
+      loadConfiguration();
+    });
+
+    // Cargar configuración desde el servidor
+    function loadConfiguration() {
+      $.ajax({
+        url: '/obtener_rutas',
+        method: 'GET',
+        success: function(response) {
+          if (response.status === 'ok') {
+            routesConfig = response.data.rutas || {};
+            storesConfig = response.data.tiendas || {};
+            clinicaSettings = response.data.clinica_settings || {};
+            
+            // Si no hay rutas, crear configuración por defecto
+            if (Object.keys(routesConfig).length === 0) {
+              routesConfig = {
+                "R1": ["brisas del golf", "brisas norte", "villa zaita", "condado del rey"],
+                "R2": ["albrook fields", "bella vista", "plaza emporio", "ocean mall", "santa maria"],
+                "R3": ["calle 50", "coco del mar", "versalles", "costa verde", "david"]
+              };
+            }
+            
+            renderRoutes();
+            setupEventListeners();
+            showStatus('Configuración cargada desde el servidor', 'success');
+          } else {
+            showStatus('Error cargando configuración: ' + response.message, 'error');
+            // Usar configuración por defecto
+            useDefaultConfiguration();
+          }
+        },
+        error: function() {
+          showStatus('Error conectando con el servidor', 'error');
+          // Usar configuración por defecto
+          useDefaultConfiguration();
+        }
+      });
+    }
+
+    // Usar configuración por defecto en caso de error
+    function useDefaultConfiguration() {
+      routesConfig = {
+        "R1": ["brisas del golf", "brisas norte", "villa zaita", "condado del rey"],
+        "R2": ["albrook fields", "bella vista", "plaza emporio", "ocean mall", "santa maria"],
+        "R3": ["calle 50", "coco del mar", "versalles", "costa verde", "david"]
+      };
+      
+      storesConfig = {
+        "ocean mall": {"tamano": "grande", "clinica": true},
+        "calle 50": {"tamano": "grande", "clinica": true},
+        "albrook fields": {"tamano": "grande", "clinica": true},
+        "brisas del golf": {"tamano": "grande", "clinica": true},
+        "santa maria": {"tamano": "grande", "clinica": true},
+        "bella vista": {"tamano": "grande", "clinica": true},
+        "costa verde": {"tamano": "grande", "clinica": true},
+        "villa zaita": {"tamano": "grande", "clinica": true},
+        "condado del rey": {"tamano": "grande", "clinica": false},
+        "brisas norte": {"tamano": "grande", "clinica": false},
+        "versalles": {"tamano": "grande", "clinica": false},
+        "coco del mar": {"tamano": "grande", "clinica": false},
+        "david": {"tamano": "grande", "clinica": false},
+        "plaza emporio": {"tamano": "chica", "clinica": true}
+      };
+      
+      renderRoutes();
+      setupEventListeners();
+    }
+
+    // Renderizar las rutas
+    function renderRoutes() {
+      const container = document.getElementById('routes-container');
+      container.innerHTML = '';
+
+      Object.keys(routesConfig).forEach(routeId => {
+        const routeElement = createRouteElement(routeId, routesConfig[routeId]);
+        container.appendChild(routeElement);
+      });
+    }
+
+    // Crear elemento de ruta
+    function createRouteElement(routeId, stores) {
+      const routeDiv = document.createElement('div');
+      routeDiv.className = 'route-zone';
+      routeDiv.dataset.route = routeId;
+
+      routeDiv.innerHTML = `
+        <div class="route-header">
+          <div class="route-title">
+            <i class="fas fa-route"></i>
+            <span class="route-name" contenteditable="true">${routeId}</span>
+            <span class="store-count">(${stores.length} tiendas)</span>
+          </div>
+          <div class="route-actions">
+            <button type="button" class="btn-small btn-danger" onclick="deleteRoute('${routeId}')" 
+                    ${Object.keys(routesConfig).length <= 2 ? 'disabled' : ''}>
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <div class="stores-dropzone" data-route="${routeId}">
+          ${stores.map(store => createStoreCard(store)).join('')}
+        </div>
+      `;
+
+      return routeDiv;
+    }
+
+    // Crear tarjeta de tienda
+    function createStoreCard(storeName) {
+      const store = storesConfig[storeName] || {tamano: 'grande', clinica: false};
+      const sizeIcon = store.tamano === 'grande' ? '🏬' : '🏪';
+      const clinicIcon = store.clinica ? '🏥' : '';
+
+      return `
+        <div class="store-card draggable" data-store="${storeName}" draggable="true">
+          <div class="store-header">
+            <div class="store-info">
+              <i class="fas fa-grip-vertical drag-handle"></i>
+              <h4 class="store-title">${storeName.charAt(0).toUpperCase() + storeName.slice(1)}</h4>
+            </div>
+            <div class="store-badges">
+              <span class="badge size-badge size-${store.tamano}">${sizeIcon}</span>
+              ${store.clinica ? '<span class="badge clinic-badge">🏥</span>' : ''}
+            </div>
+          </div>
+          
+          <div class="store-config">
+            <div style="display: flex; gap: 16px; align-items: center;">
+              <div style="flex: 1;">
+                <label style="font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 4px; display: block;">
+                  Tamaño
+                </label>
+                <select class="store-size-select" data-store="${storeName}" onchange="updateStoreConfig('${storeName}', 'tamano', this.value)">
+                  <option value="grande" ${store.tamano === 'grande' ? 'selected' : ''}>🏬 Grande</option>
+                  <option value="chica" ${store.tamano === 'chica' ? 'selected' : ''}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" ${store.clinica ? 'checked' : ''} 
+                       style="width: 18px; height: 18px; accent-color: var(--color-primary);"
+                       onchange="updateStoreConfig('${storeName}', 'clinica', this.checked)">
+                <label style="font-size: 0.9rem; color: var(--color-text-secondary); margin: 0; cursor: pointer;">
+                  🏥 Clínica
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Configurar event listeners
+    function setupEventListeners() {
+      const container = document.getElementById('routes-container');
+      
+      // Drag and drop events
+      container.addEventListener('dragstart', handleDragStart);
+      container.addEventListener('dragover', handleDragOver);
+      container.addEventListener('drop', handleDrop);
+      container.addEventListener('dragend', handleDragEnd);
+      container.addEventListener('dragenter', handleDragEnter);
+      container.addEventListener('dragleave', handleDragLeave);
+    }
+
+    // Manejar inicio de drag
+    function handleDragStart(e) {
+      if (e.target.classList.contains('store-card')) {
+        draggedStore = e.target.dataset.store;
+        draggedFromRoute = e.target.closest('.route-zone').dataset.route;
+        e.target.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/html', e.target.outerHTML);
+      }
+    }
+
+    // Manejar drag over
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+
+    // Manejar drag enter
+    function handleDragEnter(e) {
+      if (e.target.classList.contains('stores-dropzone') || e.target.closest('.stores-dropzone')) {
+        const dropzone = e.target.classList.contains('stores-dropzone') ? 
+                         e.target : e.target.closest('.stores-dropzone');
+        dropzone.classList.add('drag-over');
+        dropzone.closest('.route-zone').classList.add('drag-over');
+      }
+    }
+
+    // Manejar drag leave
+    function handleDragLeave(e) {
+      if (e.target.classList.contains('stores-dropzone')) {
+        e.target.classList.remove('drag-over');
+        e.target.closest('.route-zone').classList.remove('drag-over');
+      }
+    }
+
+    // Manejar drop
+    function handleDrop(e) {
+      e.preventDefault();
+      
+      const dropzone = e.target.classList.contains('stores-dropzone') ? 
+                       e.target : e.target.closest('.stores-dropzone');
+      
+      if (dropzone && draggedStore) {
+        const targetRoute = dropzone.dataset.route;
+        
+        if (targetRoute !== draggedFromRoute) {
+          // Mover tienda entre rutas
+          moveStore(draggedStore, draggedFromRoute, targetRoute);
+          renderRoutes();
+          showStatus(`Tienda "${draggedStore}" movida de ${draggedFromRoute} a ${targetRoute}`, 'success');
+        }
+      }
+      
+      // Limpiar estado visual
+      document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+    }
+
+    // Manejar fin de drag
+    function handleDragEnd(e) {
+      if (e.target.classList.contains('store-card')) {
+        e.target.classList.remove('dragging');
+      }
+      draggedStore = null;
+      draggedFromRoute = null;
+      document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+    }
+
+    // Mover tienda entre rutas
+    function moveStore(storeName, fromRoute, toRoute) {
+      // Remover de ruta origen
+      const fromIndex = routesConfig[fromRoute].indexOf(storeName);
+      if (fromIndex > -1) {
+        routesConfig[fromRoute].splice(fromIndex, 1);
+      }
+      
+      // Añadir a ruta destino
+      if (!routesConfig[toRoute].includes(storeName)) {
+        routesConfig[toRoute].push(storeName);
+      }
+    }
+
+    // Actualizar configuración de tienda
+    function updateStoreConfig(storeName, property, value) {
+      if (!storesConfig[storeName]) {
+        storesConfig[storeName] = {tamano: 'grande', clinica: false};
+      }
+      storesConfig[storeName][property] = value;
+      
+      // Re-renderizar para actualizar badges
+      renderRoutes();
+      showStatus(`Configuración de "${storeName}" actualizada`, 'success');
+      
+      // Auto-guardar después de 2 segundos
+      clearTimeout(window.autoSaveTimeout);
+      window.autoSaveTimeout = setTimeout(() => {
+        saveConfiguration();
+      }, 2000);
+    }
+
+    // Crear nueva ruta
+    function createNewRoute() {
+      const routeId = prompt('Nombre de la nueva ruta:', `R${Object.keys(routesConfig).length + 1}`);
+      if (routeId && routeId.trim()) {
+        $.ajax({
+          url: '/crear_ruta',
+          method: 'POST',
+          contentType: 'application/json',
+          data: JSON.stringify({ nombre: routeId.trim() }),
+          success: function(response) {
+            if (response.status === 'ok') {
+              routesConfig[routeId.trim()] = [];
+              renderRoutes();
+              showStatus(`Ruta "${routeId}" creada correctamente`, 'success');
+            } else {
+              showStatus('Error: ' + response.message, 'error');
+            }
+          },
+          error: function(xhr) {
+            const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : 'Error desconocido';
+            showStatus('Error creando ruta: ' + errorMsg, 'error');
+          }
+        });
+      }
+    }
+
+    // Eliminar ruta
+    function deleteRoute(routeId) {
+      if (Object.keys(routesConfig).length <= 2) {
+        showStatus('Debe haber al menos 2 rutas', 'error');
+        return;
+      }
+      
+      let moveToRoute = 'R1';
+      if (routesConfig[routeId].length > 0) {
+        const availableRoutes = Object.keys(routesConfig).filter(r => r !== routeId);
+        moveToRoute = prompt(`La ruta ${routeId} contiene ${routesConfig[routeId].length} tiendas.\n¿A qué ruta mover las tiendas?`, availableRoutes[0]) || availableRoutes[0];
+        
+        if (!availableRoutes.includes(moveToRoute)) {
+          showStatus('Ruta de destino no válida', 'error');
+          return;
+        }
+      }
+      
+      $.ajax({
+        url: '/eliminar_ruta',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ 
+          nombre: routeId, 
+          ruta_destino: moveToRoute 
+        }),
+        success: function(response) {
+          if (response.status === 'ok') {
+            // Mover tiendas localmente
+            if (routesConfig[routeId].length > 0) {
+              routesConfig[moveToRoute] = [...routesConfig[moveToRoute], ...routesConfig[routeId]];
+            }
+            delete routesConfig[routeId];
+            renderRoutes();
+            showStatus(`Ruta "${routeId}" eliminada. ${response.tiendas_movidas} tiendas movidas a ${moveToRoute}`, 'success');
+          } else {
+            showStatus('Error: ' + response.message, 'error');
+          }
+        },
+        error: function(xhr) {
+          const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : 'Error desconocido';
+          showStatus('Error eliminando ruta: ' + errorMsg, 'error');
+        }
+      });
+    }
+
+    // Restaurar rutas originales
+    function resetRoutes() {
+      if (confirm('¿Restaurar la configuración original de rutas? Se perderán todos los cambios.')) {
+        routesConfig = {
+          "R1": ["brisas del golf", "brisas norte", "villa zaita", "condado del rey"],
+          "R2": ["albrook fields", "bella vista", "plaza emporio", "ocean mall", "santa maria"],
+          "R3": ["calle 50", "coco del mar", "versalles", "costa verde", "david"]
+        };
+        renderRoutes();
+        showStatus('Configuración de rutas restaurada', 'success');
+      }
+    }
+
+    // Guardar configuración
+    function saveConfiguration() {
+      const configData = {
+        rutas: routesConfig,
+        tiendas: storesConfig
+      };
+      
+      // Validar antes de guardar
+      validateConfiguration()
+        .then(validationResult => {
+          if (!validationResult.is_valid) {
+            const warnings = [];
+            if (validationResult.tiendas_sin_ruta.length > 0) {
+              warnings.push(`Tiendas sin ruta: ${validationResult.tiendas_sin_ruta.join(', ')}`);
+            }
+            if (validationResult.duplicados.length > 0) {
+              warnings.push(`Tiendas duplicadas: ${validationResult.duplicados.join(', ')}`);
+            }
+            
+            if (!confirm(`Se encontraron problemas:\n${warnings.join('\n')}\n\n¿Continuar guardando?`)) {
+              return;
+            }
+          }
+          
+          // Enviar al servidor
+          $.ajax({
+            url: '/guardar_rutas',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(configData),
+            success: function(response) {
+              if (response.status === 'ok') {
+                showStatus('Configuración guardada correctamente', 'success');
+                if (response.missing_stores && response.missing_stores.length > 0) {
+                  console.warn('Tiendas sin asignar:', response.missing_stores);
+                }
+              } else {
+                showStatus('Error: ' + response.message, 'error');
+              }
+            },
+            error: function(xhr) {
+              const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : 'Error desconocido';
+              showStatus('Error al guardar: ' + errorMsg, 'error');
+            }
+          });
+        })
+        .catch(error => {
+          console.error('Error en validación:', error);
+          showStatus('Error validando configuración', 'error');
+        });
+    }
+
+    // Validar configuración
+    function validateConfiguration() {
+      return new Promise((resolve, reject) => {
+        $.ajax({
+          url: '/validar_rutas',
+          method: 'GET',
+          success: function(response) {
+            resolve(response);
+          },
+          error: function() {
+            reject('Error conectando con servidor');
+          }
+        });
+      });
+    }
+
+    // Mostrar mensajes de estado
+    function showStatus(message, type = 'success') {
+      const statusDiv = document.getElementById('status-message');
+      const statusText = document.getElementById('status-text');
+      const icon = statusDiv.querySelector('i');
+      
+      statusText.textContent = message;
+      statusDiv.className = `status-message status-${type} show`;
+      
+      if (type === 'success') {
+        icon.className = 'fas fa-check-circle';
+      } else if (type === 'error') {
+        icon.className = 'fas fa-exclamation-triangle';
+      }
+      
+      setTimeout(() => {
+        statusDiv.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

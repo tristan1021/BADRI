@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Acceso Seguro | Black Dog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/static/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <meta name="description" content="Acceso seguro a Black Dog Panamá - Reposición Inteligente" />
+    <meta property="og:title" content="Acceso Seguro | Black Dog" />
+    <meta property="og:description" content="Acceso seguro a Black Dog Panamá - Reposición Inteligente" />
+    <meta property="og:image" content="/static/logo.png" />
+    <meta property="og:type" content="website" />
+    <style>
+        :root {
+            --color-bg: #f7f8fa;
+            --color-card-bg: #ffffff;
+            --color-primary: #f7b104;
+            --color-primary-light: #f9c94d;
+            --color-text-primary: #333333;
+            --color-text-secondary: #666666;
+            --color-error: #d35400; /* dorado oscuro para error */
+            --font-body: 'Inter', sans-serif;
+            --border-radius: 14px;
+            --transition: 0.3s ease;
+            --shadow-light: rgba(247, 177, 4, 0.25);
+            --shadow-focus: rgba(247, 177, 4, 0.5);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--color-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-body);
+            color: var(--color-text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+        .version-badge {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            background: var(--color-primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            user-select: none;
+            z-index: 1000;
+            font-family: var(--font-body);
+            letter-spacing: 0.05em;
+            cursor: default;
+            transition: background var(--transition);
+        }
+        .version-badge:hover {
+            background: var(--color-primary-light);
+        }
+        .login-container {
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            width: 520px;
+            max-width: 95vw;
+            padding: 64px 56px 56px;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .logo {
+            max-width: 220px;
+            margin: 0 auto 48px;
+            display: block;
+            cursor: pointer;
+            transition: transform var(--transition);
+            border-radius: 18px;
+        }
+        .logo:hover,
+        .logo:focus {
+            transform: scale(1.08);
+            outline: none;
+        }
+        h1 {
+            font-weight: 700;
+            font-size: 3rem;
+            margin: 0 0 16px;
+            color: var(--color-primary);
+            letter-spacing: 0.07em;
+        }
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 48px;
+            letter-spacing: 0.03em;
+        }
+        form {
+            text-align: left;
+            position: relative;
+        }
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: var(--color-text-primary);
+            user-select: none;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.15rem;
+            border-radius: var(--border-radius);
+            border: 2.5px solid #ddd;
+            background: #fafafa;
+            color: var(--color-text-primary);
+            transition: border-color var(--transition), box-shadow var(--transition);
+            font-family: var(--font-body);
+            outline-offset: 3px;
+            box-shadow: inset 0 1px 4px #ccc;
+        }
+        input[type="text"]::placeholder,
+        input[type="password"]::placeholder {
+            color: #bbb;
+            font-style: italic;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 16px var(--shadow-focus);
+            background: #fff;
+            outline: none;
+        }
+        .input-group {
+            margin-bottom: 36px;
+            position: relative;
+        }
+        .show-password-btn {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            user-select: none;
+            transition: color var(--transition);
+            padding: 0;
+            letter-spacing: 0.06em;
+        }
+        .show-password-btn:hover,
+        .show-password-btn:focus {
+            color: var(--color-primary-light);
+            outline: none;
+        }
+        button[type="submit"] {
+            width: 100%;
+            background: var(--color-primary);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 20px 0;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 10px 36px var(--shadow-light);
+            transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
+            letter-spacing: 0.12em;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+        button[type="submit"]:hover,
+        button[type="submit"]:focus {
+            background: var(--color-primary-light);
+            transform: translateY(-5px) scale(1.07);
+            box-shadow: 0 18px 48px var(--shadow-focus);
+            outline: none;
+        }
+        button[type="submit"]:disabled {
+            background: #f9d87d;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+            color: #7a5e00;
+        }
+        .loading-spinner {
+            border: 3px solid #f9d87d88;
+            border-top: 3px solid var(--color-primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: translateY(-50%) rotate(0deg);}
+            100% { transform: translateY(-50%) rotate(360deg);}
+        }
+        .error {
+            color: var(--color-error);
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 32px;
+            letter-spacing: 0.06em;
+            text-align: center;
+        }
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: -28px;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            transition: color var(--transition);
+            user-select: none;
+        }
+        .forgot-password:hover,
+        .forgot-password:focus {
+            color: var(--color-primary-light);
+            outline: none;
+        }
+        .footer-msg {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.06em;
+            user-select: none;
+            margin-top: 56px;
+        }
+        /* Accessibility focus */
+        input:focus-visible,
+        button:focus-visible,
+        .show-password-btn:focus-visible,
+        .forgot-password:focus-visible,
+        .logo:focus-visible {
+            outline: 3px solid var(--color-primary-light);
+            outline-offset: 3px;
+        }
+        /* Validation styles */
+        input.valid {
+            border-color: #4caf50;
+            box-shadow: 0 0 16px #81c784;
+        }
+        input.invalid {
+            border-color: var(--color-error);
+            box-shadow: 0 0 16px var(--color-error);
+        }
+        @media (max-width: 600px) {
+            .login-container {
+                width: 95vw;
+                padding: 48px 32px 40px;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            button[type="submit"] {
+                font-size: 1.2rem;
+                padding: 18px 0;
+            }
+            .logo {
+                max-width: 180px;
+                margin-bottom: 40px;
+            }
+        }
+        .sr-only {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0,0,0,0) !important;
+            border: 0 !important;
+        }
+        .input-feedback {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--color-error);
+            margin-top: 6px;
+            min-height: 20px;
+            user-select: none;
+        }
+        /* Animación mensaje enviado */
+        .mensaje-enviado {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            user-select: none;
+            z-index: 10;
+        }
+        .mensaje-enviado.visible {
+            opacity: 1;
+            pointer-events: auto;
+            animation: bounceDown 0.6s ease forwards;
+        }
+        @keyframes bounceDown {
+            0% { transform: translateX(-50%) translateY(-20px); }
+            50% { transform: translateX(-50%) translateY(10px); }
+            100% { transform: translateX(-50%) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="version-badge" aria-label="Versión de la aplicación">v1.1</div>
+    <main class="login-container" role="main" aria-labelledby="login-title">
+        <img src="/static/logo.png" alt="Logo Black Dog" class="logo" tabindex="0" loading="lazy" />
+        <h1 id="login-title">Acceso Seguro</h1>
+        <p class="subtitle">Black Dog | Reposición Inteligente</p>
+        {% if error %}
+            <p class="error" role="alert" aria-live="assertive">{{ error }}</p>
+        {% endif %}
+        <form method="post" autocomplete="on" aria-describedby="form-desc" id="login-form" novalidate>
+            <p class="mensaje-enviado" id="mensaje-enviado" role="alert" aria-live="assertive">¡Enviando, por favor espere!</p>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <p id="form-desc" class="sr-only">Formulario de acceso. Ingrese usuario y contraseña para ingresar.</p>
+            <div class="input-group">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" placeholder="Ingrese su usuario" required autocomplete="username" aria-required="true" />
+                <small class="input-feedback" aria-live="polite"></small>
+            </div>
+            <div class="input-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required autocomplete="current-password" aria-required="true" />
+                <button type="button" class="show-password-btn" aria-pressed="false" aria-label="Mostrar contraseña">Mostrar</button>
+                <small class="input-feedback" aria-live="polite"></small>
+            </div>
+            <a href="https://wa.me/50762579183" target="_blank" rel="noopener" class="forgot-password" tabindex="0" aria-label="Contactar por WhatsApp para recuperar contraseña">¿Olvidó su contraseña?</a>
+            <button type="submit" id="submit-btn" aria-live="polite" aria-busy="false" disabled>
+                Ingresar
+                <span class="loading-spinner" id="loading-spinner" aria-hidden="true"></span>
+            </button>
+        </form>
+        <div class="footer-msg" aria-label="Información de desarrollo">
+            Desarrollado para Black Dog Panamá · 2025
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            const form = document.getElementById('login-form');
+            const usernameInput = form.username;
+            const passwordInput = form.password;
+            const submitBtn = document.getElementById('submit-btn');
+            const spinner = document.getElementById('loading-spinner');
+            const showPasswordBtn = document.querySelector('.show-password-btn');
+            const mensajeEnviado = document.getElementById('mensaje-enviado');
+
+            function togglePasswordVisibility() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    showPasswordBtn.textContent = 'Ocultar';
+                    showPasswordBtn.setAttribute('aria-pressed', 'true');
+                    showPasswordBtn.setAttribute('aria-label', 'Ocultar contraseña');
+                } else {
+                    passwordInput.type = 'password';
+                    showPasswordBtn.textContent = 'Mostrar';
+                    showPasswordBtn.setAttribute('aria-pressed', 'false');
+                    showPasswordBtn.setAttribute('aria-label', 'Mostrar contraseña');
+                }
+            }
+
+            function validateInput(input) {
+                const feedback = input.parentElement.querySelector('.input-feedback');
+                if (!input.value.trim()) {
+                    input.classList.add('invalid');
+                    input.classList.remove('valid');
+                    feedback.textContent = 'Por favor, complete este campo.';
+                    return false;
+                }
+                input.classList.remove('invalid');
+                input.classList.add('valid');
+                feedback.textContent = '';
+                return true;
+            }
+
+            function checkFormValidity() {
+                const isUsernameValid = validateInput(usernameInput);
+                const isPasswordValid = validateInput(passwordInput);
+                submitBtn.disabled = !(isUsernameValid && isPasswordValid);
+            }
+
+            function mostrarMensajeEnvio() {
+                mensajeEnviado.classList.add('visible');
+                setTimeout(() => {
+                    mensajeEnviado.classList.remove('visible');
+                }, 3000);
+            }
+
+            usernameInput.addEventListener('input', checkFormValidity);
+            passwordInput.addEventListener('input', checkFormValidity);
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateInput(usernameInput) || !validateInput(passwordInput)) {
+                    checkFormValidity();
+                    return;
+                }
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-busy', 'true');
+                spinner.style.display = 'inline-block';
+                mostrarMensajeEnvio();
+                // Simular envío (reemplazar con lógica real)
+                setTimeout(function() {
+                    form.submit();
+                }, 1500);
+            });
+
+            showPasswordBtn.addEventListener('click', togglePasswordVisibility);
+
+            // Inicializar estado botón
+            checkFormValidity();
+        })();
+    </script>
+</body>
+</html>

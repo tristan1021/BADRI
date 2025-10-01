@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ajustes del Sistema - Black Dog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" href="/static/favicon.png" type="image/png" />
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-header-bg: #fff;
+      --color-primary: #f7b104;
+      --color-primary-light: #f9c94d;
+      --color-primary-dark: #e6a000;
+      --color-text-primary: #222;
+      --color-text-secondary: #555;
+      --color-border-primary: #f7b104cc;
+      --color-success: #28a745;
+      --color-warning: #ffc107;
+      --color-danger: #dc3545;
+      --font-body: 'Inter', sans-serif;
+      --border-radius: 14px;
+      --transition: 0.3s ease;
+      --shadow-light: 0 2px 8px rgba(247, 177, 4, 0.1);
+      --shadow-hover: 0 4px 16px rgba(247, 177, 4, 0.2);
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    header {
+      width: 100%;
+      background: var(--color-header-bg);
+      border-bottom: 3px solid var(--color-primary);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      box-shadow: var(--shadow-light);
+      z-index: 100;
+    }
+
+    header > div {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      height: 64px;
+      cursor: pointer;
+      transition: transform var(--transition);
+      border-radius: 8px;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    nav.menu-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    nav.menu-buttons button {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav.menu-buttons button:hover {
+      background-color: var(--color-primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      width: 100%;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      color: var(--color-primary);
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .subtitle {
+      color: var(--color-text-secondary);
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    /* Presets Section */
+    .presets-section {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 2px solid var(--color-border-primary);
+      box-shadow: var(--shadow-light);
+    }
+
+    .presets-title {
+      color: var(--color-primary);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .preset-card {
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+      border: none;
+      font-weight: 600;
+    }
+
+    .preset-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(247, 177, 4, 0.3);
+    }
+
+    .preset-card i {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .preset-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.1rem;
+    }
+
+    .preset-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Tabs System */
+    .tabs-container {
+      background: white;
+      border-radius: var(--border-radius);
+      border: 2px solid var(--color-border-primary);
+      box-shadow: var(--shadow-light);
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: flex;
+      background: var(--color-primary-light);
+      border-bottom: 2px solid var(--color-primary);
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      flex: 1;
+      padding: 16px 20px;
+      background: none;
+      border: none;
+      color: var(--color-text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      font-size: 0.95rem;
+    }
+
+    .tab-button:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .tab-button.active {
+      background: var(--color-primary);
+      color: white;
+      box-shadow: inset 0 -3px 0 var(--color-primary-dark);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 32px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Improved Form Controls */
+    .section-title {
+      color: var(--color-primary);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--color-border-primary);
+      padding-bottom: 8px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .control-group {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+      transition: all var(--transition);
+    }
+
+    .control-group:hover {
+      border-color: var(--color-primary-light);
+      box-shadow: 0 2px 8px rgba(247, 177, 4, 0.1);
+    }
+
+    .control-label {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-icon {
+      color: var(--color-primary);
+      cursor: help;
+      position: relative;
+    }
+
+    .tooltip {
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      z-index: 1000;
+    }
+
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #333 transparent transparent transparent;
+    }
+
+    .help-icon:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* Slider Controls */
+    .slider-control {
+      margin-bottom: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .slider-label {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+    }
+
+    .slider-value {
+      font-weight: 700;
+      color: var(--color-primary);
+      background: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 2px solid var(--color-primary-light);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #ddd;
+      outline: none;
+      opacity: 0.7;
+      transition: opacity var(--transition);
+      -webkit-appearance: none;
+    }
+
+    .slider:hover {
+      opacity: 1;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: all var(--transition);
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: var(--color-primary-dark);
+    }
+
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Category Cards */
+    .category-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      border: 2px solid var(--color-border-primary);
+      transition: all var(--transition);
+    }
+
+    .category-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary-dark);
+      font-size: 1.2rem;
+    }
+
+    .category-title {
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Action Buttons */
+    .action-bar {
+      background: white;
+      padding: 24px;
+      border-radius: var(--border-radius);
+      margin-top: 32px;
+      border: 2px solid var(--color-border-primary);
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(247, 177, 4, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--color-text-secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #444;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(68, 68, 68, 0.3);
+    }
+
+    .btn-danger {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c82333;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+
+    /* Status Messages */
+    .status-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 300px;
+    }
+
+    .status-message.show {
+      transform: translateX(0);
+    }
+
+    .status-success {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .status-error {
+      background: var(--color-danger);
+      color: white;
+    }
+
+    /* Loading States */
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header > div {
+        padding: 0 20px;
+      }
+
+      main {
+        padding: 24px 16px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .tabs-nav {
+        flex-direction: column;
+      }
+
+      .tab-button {
+        min-width: auto;
+      }
+
+      .tab-content {
+        padding: 20px;
+      }
+
+      .control-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        min-width: auto;
+      }
+
+      .presets-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav.menu-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      nav.menu-buttons button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .category-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .status-message {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        min-width: auto;
+        transform: translateY(100%);
+      }
+
+      .status-message.show {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <img src="/static/logo.png" alt="Black Dog" class="logo" onclick="location.href='/index'" />
+      <nav class="menu-buttons">
+        <button onclick="location.href='/index'">
+          <i class="fas fa-arrow-left"></i> Volver
+        </button>
+        <button onclick="location.href='/txt'">
+          <i class="fas fa-file-lines"></i> Subir TXT
+        </button>
+        {% if user_is_admin %}
+        <button onclick="location.href='/usuarios'">
+          <i class="fas fa-users-cog"></i> Usuarios
+        </button>
+        {% endif %}
+        <button onclick="location.href='/logout'">
+          <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1><i class="fas fa-sliders-h"></i> Configuración del Sistema</h1>
+      <p class="subtitle">Ajusta los parámetros de generación de pedidos según tus necesidades</p>
+    </div>
+
+    <!-- Presets Section -->
+    <div class="presets-section">
+      <h2 class="presets-title">
+        <i class="fas fa-magic"></i>
+        Configuraciones Rápidas
+      </h2>
+      <div class="presets-grid">
+        <button class="preset-card" onclick="applyPreset('conservative')">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Conservador</h3>
+          <p>Stock mínimo, ideal para productos de rotación lenta</p>
+        </button>
+        <button class="preset-card" onclick="applyPreset('balanced')">
+          <i class="fas fa-balance-scale"></i>
+          <h3>Balanceado</h3>
+          <p>Configuración estándar recomendada</p>
+        </button>
+        <button class="preset-card" onclick="applyPreset('aggressive')">
+          <i class="fas fa-rocket"></i>
+          <h3>Agresivo</h3>
+          <p>Stock alto, ideal para productos de alta rotación</p>
+        </button>
+        <button class="preset-card" onclick="applyPreset('seasonal')">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Estacional</h3>
+          <p>Ajustado para temporadas altas de venta</p>
+        </button>
+      </div>
+    </div>
+
+    <form id="form-ajustes">
+      <div class="tabs-container">
+        <div class="tabs-nav">
+          <button type="button" class="tab-button active" data-tab="general">
+            <i class="fas fa-cog"></i> General
+          </button>
+          <button type="button" class="tab-button" data-tab="alimentos">
+            <i class="fas fa-drumstick-bite"></i> Alimentos
+          </button>
+          <button type="button" class="tab-button" data-tab="accesorios">
+            <i class="fas fa-paw"></i> Accesorios
+          </button>
+          <button type="button" class="tab-button" data-tab="medicamentos">
+            <i class="fas fa-pills"></i> Medicamentos
+          </button>
+          <button type="button" class="tab-button" data-tab="tiendas">
+            <i class="fas fa-store"></i> Tiendas
+          </button>
+          <button type="button" class="tab-button" data-tab="avanzado">
+            <i class="fas fa-brain"></i> Avanzado
+          </button>
+        </div>
+
+        <!-- Tab General -->
+        <div class="tab-content active" id="tab-general">
+          <h2 class="section-title">
+            <i class="fas fa-calendar-alt"></i>
+            Configuración General
+          </h2>
+          
+          <div class="control-grid">
+            <div class="control-group">
+              <div class="control-label">
+                Meses de Inventario Base
+                <i class="fas fa-question-circle help-icon">
+                  <span class="tooltip">Número base de meses de inventario para todos los productos</span>
+                </i>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">General</span>
+                  <span class="slider-value" id="meses-general-value">{{ ajustes['meses_inventario']['general'] }}</span>
+                </div>
+                <input type="range" class="slider" id="meses-general" name="meses_inventario_general" 
+                       min="0.5" max="3" step="0.1" value="{{ ajustes['meses_inventario']['general'] }}"
+                       oninput="updateSliderValue('meses-general', 'meses-general-value')">
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-title">
+            <i class="fas fa-star"></i>
+            Categorías Especiales
+          </h3>
+          
+          <div class="category-cards">
+            {% set categorias_especiales = {
+              "natural greatness": {"icon": "fas fa-leaf", "regular": "natural greatness_regular", "chica": "natural greatness_chica"},
+              "gosbi": {"icon": "fas fa-award", "regular": "gosbi_regular", "chica": "gosbi_chica"},
+              "medicamento": {"icon": "fas fa-heartbeat", "regular": "medicamento_regular", "chica": "medicamento_chica"}
+            } %}
+            
+            {% for categoria, config in categorias_especiales.items() %}
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="{{ config.icon }}"></i>
+                </div>
+                <h3 class="category-title">{{ categoria|title }}</h3>
+              </div>
+              
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">Tienda Regular</span>
+                  <span class="slider-value" id="{{ config.regular }}-value">{{ ajustes['meses_inventario']['categorias'].get(config.regular, 1.0) }}</span>
+                </div>
+                <input type="range" class="slider" id="{{ config.regular }}" 
+                       name="meses_inventario_categorias[{{ config.regular }}]"
+                       min="0.5" max="3" step="0.1" value="{{ ajustes['meses_inventario']['categorias'].get(config.regular, 1.0) }}"
+                       oninput="updateSliderValue('{{ config.regular }}', '{{ config.regular }}-value')">
+              </div>
+              
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">Tienda Chica</span>
+                  <span class="slider-value" id="{{ config.chica }}-value">{{ ajustes['meses_inventario']['categorias'].get(config.chica, 1.0) }}</span>
+                </div>
+                <input type="range" class="slider" id="{{ config.chica }}" 
+                       name="meses_inventario_categorias[{{ config.chica }}]"
+                       min="0.5" max="3" step="0.1" value="{{ ajustes['meses_inventario']['categorias'].get(config.chica, 1.0) }}"
+                       oninput="updateSliderValue('{{ config.chica }}', '{{ config.chica }}-value')">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tab Alimentos -->
+        <div class="tab-content" id="tab-alimentos">
+          <h2 class="section-title">
+            <i class="fas fa-drumstick-bite"></i>
+            Configuración de Alimentos
+          </h2>
+          
+          <div class="control-grid">
+            {% for tipo, valor in ajustes['minimos_alimentos'].items() %}
+            <div class="control-group">
+              <div class="control-label">
+                Mínimo para Tiendas {{ tipo|title }}
+                <i class="fas fa-question-circle help-icon">
+                  <span class="tooltip">Cantidad mínima de alimento para tiendas {{ tipo }}</span>
+                </i>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">{{ tipo|title }}</span>
+                  <span class="slider-value" id="alimentos-{{ tipo }}-value">{{ valor }}</span>
+                </div>
+                <input type="range" class="slider" id="alimentos-{{ tipo }}" 
+                       name="minimos_alimentos_{{ tipo }}"
+                       min="1" max="10" step="1" value="{{ valor }}"
+                       oninput="updateSliderValue('alimentos-{{ tipo }}', 'alimentos-{{ tipo }}-value')">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tab Accesorios -->
+        <div class="tab-content" id="tab-accesorios">
+          <h2 class="section-title">
+            <i class="fas fa-paw"></i>
+            Configuración de Accesorios
+          </h2>
+          
+          <div class="category-cards">
+            {% set categorias_accesorios = [
+              {"name": "bowls y feeders", "icon": "fas fa-utensils"},
+              {"name": "camas", "icon": "fas fa-bed"},
+              {"name": "kennel", "icon": "fas fa-home"},
+              {"name": "juguetes", "icon": "fas fa-bone"},
+              {"name": "higiene pampers", "icon": "fas fa-baby"},
+              {"name": "higiene shampoo", "icon": "fas fa-pump-soap"},
+              {"name": "arena", "icon": "fas fa-mountain"},
+              {"name": "pecheras correas leashes", "icon": "fas fa-link"}
+            ] %}
+            
+            {% for categoria in categorias_accesorios %}
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="{{ categoria.icon }}"></i>
+                </div>
+                <h3 class="category-title">{{ categoria.name|title }}</h3>
+              </div>
+              
+              {% for tipo in ['regular', 'chica'] %}
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">Mínimo {{ tipo|title }}</span>
+                  <span class="slider-value" id="acc-{{ categoria.name|replace(' ', '_')|replace('/', '_') }}-{{ tipo }}-value">
+                    {{ ajustes['minimos_accesorios'][tipo][categoria.name] }}
+                  </span>
+                </div>
+                <input type="range" class="slider" 
+                       id="acc-{{ categoria.name|replace(' ', '_')|replace('/', '_') }}-{{ tipo }}"
+                       name="minimos_accesorios_{{ tipo }}_{{ categoria.name|replace(' ', '_')|replace('/', '_') }}"
+                       min="1" max="20" step="1" 
+                       value="{{ ajustes['minimos_accesorios'][tipo][categoria.name] }}"
+                       oninput="updateSliderValue('acc-{{ categoria.name|replace(' ', '_')|replace('/', '_') }}-{{ tipo }}', 'acc-{{ categoria.name|replace(' ', '_')|replace('/', '_') }}-{{ tipo }}-value')">
+              </div>
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tab Medicamentos -->
+        <div class="tab-content" id="tab-medicamentos">
+          <h2 class="section-title">
+            <i class="fas fa-pills"></i>
+            Configuración de Medicamentos
+          </h2>
+          
+          <div class="control-grid">
+            {% for tipo, val in ajustes['minimos_medicamentos'].items() %}
+            <div class="control-group">
+              <div class="control-label">
+                Mínimo para Tiendas {{ tipo|title }}
+                <i class="fas fa-question-circle help-icon">
+                  <span class="tooltip">Cantidad mínima de medicamentos para tiendas {{ tipo }}</span>
+                </i>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">{{ tipo|title }}</span>
+                  <span class="slider-value" id="medicamentos-{{ tipo }}-value">{{ val }}</span>
+                </div>
+                <input type="range" class="slider" id="medicamentos-{{ tipo }}" 
+                       name="minimos_medicamentos_{{ tipo }}"
+                       min="1" max="15" step="1" value="{{ val }}"
+                       oninput="updateSliderValue('medicamentos-{{ tipo }}', 'medicamentos-{{ tipo }}-value')">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Tab Tiendas -->
+        <div class="tab-content" id="tab-tiendas">
+          <h2 class="section-title">
+            <i class="fas fa-store"></i>
+            Configuración de Tiendas
+          </h2>
+          
+          <!-- Enlace a gestión avanzada de rutas -->
+          <div class="control-group" style="margin-bottom: 32px;">
+            <div class="control-label">
+              <i class="fas fa-route"></i>
+              Gestión Avanzada de Rutas
+              <i class="fas fa-question-circle help-icon">
+                <span class="tooltip">Accede a la interfaz avanzada para reorganizar tiendas entre rutas con drag-and-drop</span>
+              </i>
+            </div>
+            <p style="color: var(--color-text-secondary); margin-bottom: 16px;">
+              Utiliza la interfaz avanzada para reorganizar las tiendas entre rutas mediante drag-and-drop.
+            </p>
+            <a href="/rutas_gestion" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+              <i class="fas fa-external-link-alt"></i>
+              Gestionar Rutas de Tiendas
+            </a>
+          </div>
+          
+          <!-- Configuración Global de Clínicas -->
+          <div class="control-group" style="margin-bottom: 32px;">
+            <h3 class="section-title">
+              <i class="fas fa-stethoscope"></i>
+              Configuración Global de Clínicas
+            </h3>
+            
+            <div class="control-grid">
+              <div class="control-group">
+                <div class="control-label">
+                  Factor de Stock para Clínicas
+                  <i class="fas fa-question-circle help-icon">
+                    <span class="tooltip">Multiplicador de stock para tiendas con clínica veterinaria</span>
+                  </i>
+                </div>
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <span class="slider-label">Factor</span>
+                    <span class="slider-value" id="factor-clinica-value">{{ ajustes.get('configuracion_tiendas', {}).get('clinica_settings', {}).get('factor_clinica', 1.5) }}</span>
+                  </div>
+                  <input type="range" class="slider" id="factor-clinica" name="factor_clinica" 
+                         min="1.0" max="3.0" step="0.1" value="{{ ajustes.get('configuracion_tiendas', {}).get('clinica_settings', {}).get('factor_clinica', 1.5) }}"
+                         oninput="updateSliderValue('factor-clinica', 'factor-clinica-value')">
+                </div>
+              </div>
+              
+              <div class="control-group">
+                <div class="control-label">
+                  Stock Adicional para Clínicas
+                  <i class="fas fa-question-circle help-icon">
+                    <span class="tooltip">Cantidad adicional de productos médicos para tiendas con clínica</span>
+                  </i>
+                </div>
+                <div class="slider-control">
+                  <div class="slider-header">
+                    <span class="slider-label">Unidades</span>
+                    <span class="slider-value" id="stock-adicional-clinica-value">{{ ajustes.get('configuracion_tiendas', {}).get('clinica_settings', {}).get('stock_adicional_clinica', 5) }}</span>
+                  </div>
+                  <input type="range" class="slider" id="stock-adicional-clinica" name="stock_adicional_clinica" 
+                         min="0" max="20" step="1" value="{{ ajustes.get('configuracion_tiendas', {}).get('clinica_settings', {}).get('stock_adicional_clinica', 5) }}"
+                         oninput="updateSliderValue('stock-adicional-clinica', 'stock-adicional-clinica-value')">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Configuración Individual de Tiendas -->
+          <h3 class="section-title" style="margin-top: 32px;">
+            <i class="fas fa-route"></i>
+            Ruta R1
+          </h3>
+          
+          <div class="category-cards">
+            <!-- Brisas del Golf -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Brisas del Golf</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="brisas_del_golf_tamano" id="brisas-del-golf-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas del golf', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas del golf', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="brisas_del_golf_clinica" id="brisas-del-golf-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas del golf', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="brisas-del-golf-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Brisas Norte -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Brisas Norte</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="brisas_norte_tamano" id="brisas-norte-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas norte', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas norte', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="brisas_norte_clinica" id="brisas-norte-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('brisas norte', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="brisas-norte-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Villa Zaita -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Villa Zaita</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="villa_zaita_tamano" id="villa-zaita-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('villa zaita', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('villa zaita', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="villa_zaita_clinica" id="villa-zaita-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('villa zaita', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="villa-zaita-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Condado del Rey -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Condado del Rey</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="condado_del_rey_tamano" id="condado-del-rey-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('condado del rey', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('condado del rey', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="condado_del_rey_clinica" id="condado-del-rey-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('condado del rey', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="condado-del-rey-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ruta R2 -->
+          <h3 class="section-title" style="margin-top: 32px;">
+            <i class="fas fa-route"></i>
+            Ruta R2
+          </h3>
+          
+          <div class="category-cards">
+            <!-- Albrook Fields -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Albrook Fields</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="albrook_fields_tamano" id="albrook-fields-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('albrook fields', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('albrook fields', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="albrook_fields_clinica" id="albrook-fields-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('albrook fields', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="albrook-fields-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Bella Vista -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Bella Vista</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="bella_vista_tamano" id="bella-vista-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('bella vista', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('bella vista', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="bella_vista_clinica" id="bella-vista-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('bella vista', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="bella-vista-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Plaza Emporio -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Plaza Emporio</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="plaza_emporio_tamano" id="plaza-emporio-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('plaza emporio', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('plaza emporio', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="plaza_emporio_clinica" id="plaza-emporio-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('plaza emporio', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="plaza-emporio-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Ocean Mall -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Ocean Mall</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="ocean_mall_tamano" id="ocean-mall-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('ocean mall', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('ocean mall', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="ocean_mall_clinica" id="ocean-mall-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('ocean mall', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="ocean-mall-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Santa María -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Santa María</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="santa_maria_tamano" id="santa-maria-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('santa maria', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('santa maria', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="santa_maria_clinica" id="santa-maria-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('santa maria', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="santa-maria-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ruta R3 -->
+          <h3 class="section-title" style="margin-top: 32px;">
+            <i class="fas fa-route"></i>
+            Ruta R3
+          </h3>
+          
+          <div class="category-cards">
+            <!-- Calle 50 -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Calle 50</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="calle_50_tamano" id="calle-50-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('calle 50', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('calle 50', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="calle_50_clinica" id="calle-50-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('calle 50', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="calle-50-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Coco del Mar -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Coco del Mar</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="coco_del_mar_tamano" id="coco-del-mar-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('coco del mar', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('coco del mar', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="coco_del_mar_clinica" id="coco-del-mar-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('coco del mar', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="coco-del-mar-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Versalles -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Versalles</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="versalles_tamano" id="versalles-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('versalles', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('versalles', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="versalles_clinica" id="versalles-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('versalles', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="versalles-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+
+            <!-- Costa Verde -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">Costa Verde</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="costa_verde_tamano" id="costa-verde-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('costa verde', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('costa verde', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="costa_verde_clinica" id="costa-verde-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('costa verde', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="costa-verde-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- David (Sin ruta específica) -->
+          <h3 class="section-title" style="margin-top: 32px;">
+            <i class="fas fa-map-marker-alt"></i>
+            Otras Ubicaciones
+          </h3>
+          
+          <div class="category-cards">
+            <!-- David -->
+            <div class="category-card">
+              <div class="category-header">
+                <div class="category-icon">
+                  <i class="fas fa-store"></i>
+                </div>
+                <h3 class="category-title">David</h3>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <label class="control-label" style="margin-bottom: 8px; display: block;">
+                  <i class="fas fa-expand-arrows-alt"></i> Tamaño de Tienda
+                </label>
+                <select name="david_tamano" id="david-tamano" 
+                        style="width: 100%; padding: 10px; border: 2px solid var(--color-border-primary); border-radius: 8px; font-size: 1rem;">
+                  <option value="grande" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('david', {}).get('tamano') == 'grande' else '' }}>🏬 Grande</option>
+                  <option value="chica" {{ 'selected' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('david', {}).get('tamano') == 'chica' else '' }}>🏪 Chica</option>
+                </select>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <input type="checkbox" name="david_clinica" id="david-clinica" 
+                       value="true" {{ 'checked' if ajustes.get('configuracion_tiendas', {}).get('tiendas', {}).get('david', {}).get('clinica') else '' }}
+                       style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                <label for="david-clinica" class="control-label" style="margin: 0; cursor: pointer;">
+                  <i class="fas fa-stethoscope"></i> Tiene Clínica Veterinaria
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sección de Configuración Especial para Clínicas -->
+          <h3 class="section-title" style="margin-top: 32px;">
+            <i class="fas fa-hospital-alt"></i>
+            Configuración Especial para Tiendas con Clínica
+          </h3>
+          
+          <div class="control-grid">
+            <div class="control-group">
+              <div class="control-label">
+                Factor de Stock Adicional para Medicamentos en Clínicas
+                <i class="fas fa-question-circle help-icon">
+                  <span class="tooltip">Multiplicador adicional de stock para tiendas que tienen clínica veterinaria</span>
+                </i>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">Factor Clínica</span>
+                  <span class="slider-value" id="factor-clinica-value">{{ ajustes.get('factor_clinica', 1.5) }}</span>
+                </div>
+                <input type="range" class="slider" id="factor-clinica" name="factor_clinica"
+                       min="1.0" max="3.0" step="0.1" value="{{ ajustes.get('factor_clinica', 1.5) }}"
+                       oninput="updateSliderValue('factor-clinica', 'factor-clinica-value')">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                Stock Mínimo Adicional para Productos Veterinarios
+                <i class="fas fa-question-circle help-icon">
+                  <span class="tooltip">Cantidad mínima adicional de productos veterinarios para tiendas con clínica</span>
+                </i>
+              </div>
+              <div class="slider-control">
+                <div class="slider-header">
+                  <span class="slider-label">Stock Adicional</span>
+                  <span class="slider-value" id="stock-adicional-clinica-value">{{ ajustes.get('stock_adicional_clinica', 5) }}</span>
+                </div>
+                <input type="range" class="slider" id="stock-adicional-clinica" name="stock_adicional_clinica"
+                       min="1" max="20" step="1" value="{{ ajustes.get('stock_adicional_clinica', 5) }}"
+                       oninput="updateSliderValue('stock-adicional-clinica', 'stock-adicional-clinica-value')">
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen Visual -->
+          <div style="background: #f8f9fa; border: 2px solid var(--color-primary-light); border-radius: 12px; padding: 24px; margin-top: 24px;">
+            <h4 style="color: var(--color-primary); margin: 0 0 16px 0; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-chart-pie"></i> Resumen de Configuración
+            </h4>
+            <div id="resumen-tiendas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+              <!-- Este contenido se actualizará dinámicamente con JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Avanzado -->
+        <div class="tab-content" id="tab-avanzado">
+          <h2 class="section-title">
+            <i class="fas fa-brain"></i>
+            Configuración Avanzada
+          </h2>
+          
+          <div class="control-group">
+            <div class="control-label">
+              Configuración por Categorías Detalladas
+              <i class="fas fa-question-circle help-icon">
+                <span class="tooltip">Ajustes específicos para cada subcategoría de productos</span>
+              </i>
+            </div>
+            <p style="color: var(--color-text-secondary); margin-bottom: 20px;">
+              Estas configuraciones permiten un control granular sobre categorías específicas de productos.
+            </p>
+            
+            <!-- Aquí puedes agregar más controles avanzados -->
+            <div class="category-cards">
+              {% set otras_categorias = ajustes['meses_inventario']['categorias'].items() %}
+              {% for categoria, valor in otras_categorias %}
+                {% if categoria not in ['natural greatness_regular', 'natural greatness_chica', 'gosbi_regular', 'gosbi_chica', 'medicamento_regular', 'medicamento_chica'] %}
+                <div class="category-card">
+                  <div class="category-header">
+                    <div class="category-icon">
+                      <i class="fas fa-tag"></i>
+                    </div>
+                    <h3 class="category-title">{{ categoria|replace('_', ' ')|title }}</h3>
+                  </div>
+                  
+                  <div class="slider-control">
+                    <div class="slider-header">
+                      <span class="slider-label">Meses Inventario</span>
+                      <span class="slider-value" id="{{ categoria }}-value">{{ valor }}</span>
+                    </div>
+                    <input type="range" class="slider" id="{{ categoria }}" 
+                           name="meses_inventario_categorias[{{ categoria }}]"
+                           min="0.5" max="3" step="0.1" value="{{ valor }}"
+                           oninput="updateSliderValue('{{ categoria }}', '{{ categoria }}-value')">
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-save"></i> Guardar Cambios
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="previewChanges()">
+          <i class="fas fa-eye"></i> Vista Previa
+        </button>
+        <button type="button" class="btn btn-danger" onclick="resetearAjustes()">
+          <i class="fas fa-undo"></i> Restablecer
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Status Messages -->
+  <div id="status-message" class="status-message">
+    <i class="fas fa-check-circle"></i>
+    <span id="status-text">Cambios guardados correctamente</span>
+  </div>
+
+  <script>
+    // Tab System
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all buttons and contents
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button
+        button.classList.add('active');
+        
+        // Show corresponding content
+        const tabId = button.getAttribute('data-tab');
+        document.getElementById(`tab-${tabId}`).classList.add('active');
+      });
+    });
+
+    // Slider Value Updates
+    function updateSliderValue(sliderId, valueId) {
+      const slider = document.getElementById(sliderId);
+      const valueSpan = document.getElementById(valueId);
+      valueSpan.textContent = slider.value;
+    }
+
+    // Status Messages
+    function showStatus(message, type = 'success') {
+      const statusDiv = document.getElementById('status-message');
+      const statusText = document.getElementById('status-text');
+      const icon = statusDiv.querySelector('i');
+      
+      statusText.textContent = message;
+      statusDiv.className = `status-message status-${type} show`;
+      
+      if (type === 'success') {
+        icon.className = 'fas fa-check-circle';
+      } else if (type === 'error') {
+        icon.className = 'fas fa-exclamation-triangle';
+      }
+      
+      setTimeout(() => {
+        statusDiv.classList.remove('show');
+      }, 3000);
+    }
+
+    // Preview Changes
+    function previewChanges() {
+      const formData = new FormData(document.getElementById('form-ajustes'));
+      let preview = 'Configuración actual:\n\n';
+      
+      for (let [key, value] of formData.entries()) {
+        preview += `${key}: ${value}\n`;
+      }
+      
+      alert(preview);
+    }
+
+    // Form Submission
+    $('#form-ajustes').submit(function (e) {
+      e.preventDefault();
+      
+      // Add loading state
+      document.body.classList.add('loading');
+      const submitBtn = document.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner"></span> Guardando...';
+      
+      const datos = $(this).serialize();
+      
+      $.post("/guardar_ajustes", datos)
+        .done(() => {
+          showStatus("Configuración guardada correctamente", 'success');
+        })
+        .fail(() => {
+          showStatus("Error al guardar la configuración", 'error');
+        })
+        .always(() => {
+          // Remove loading state
+          document.body.classList.remove('loading');
+          submitBtn.innerHTML = originalText;
+        });
+    });
+
+    // Reset Settings
+    function resetearAjustes() {
+      if (confirm("¿Estás seguro de que deseas restablecer toda la configuración a los valores por defecto?\n\nEsta acción no se puede deshacer.")) {
+        document.body.classList.add('loading');
+        
+        $.post("/resetear_ajustes")
+          .done(() => {
+            showStatus("Configuración restablecida correctamente", 'success');
+            setTimeout(() => location.reload(), 1500);
+          })
+          .fail(() => {
+            showStatus("Error al restablecer la configuración", 'error');
+            document.body.classList.remove('loading');
+          });
+      }
+    }
+
+    // Initialize tooltips and other interactive elements
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add any initialization code here
+      console.log('Sistema de ajustes mejorado cargado correctamente');
+      
+      // Update store summary initially
+      updateStoreSummary();
+      
+      // Add event listeners for store configuration changes
+      document.querySelectorAll('select[name*="_tamano"], input[name*="_clinica"]').forEach(element => {
+        element.addEventListener('change', updateStoreSummary);
+      });
+    });
+
+    // Function to update the store configuration summary
+    function updateStoreSummary() {
+      const tiendas = [
+        // Ruta R1
+        { name: 'Brisas del Golf', tamanoId: 'brisas-del-golf-tamano', clinicaId: 'brisas-del-golf-clinica', icon: 'fas fa-store', ruta: 'R1' },
+        { name: 'Brisas Norte', tamanoId: 'brisas-norte-tamano', clinicaId: 'brisas-norte-clinica', icon: 'fas fa-store', ruta: 'R1' },
+        { name: 'Villa Zaita', tamanoId: 'villa-zaita-tamano', clinicaId: 'villa-zaita-clinica', icon: 'fas fa-store', ruta: 'R1' },
+        { name: 'Condado del Rey', tamanoId: 'condado-del-rey-tamano', clinicaId: 'condado-del-rey-clinica', icon: 'fas fa-store', ruta: 'R1' },
+        // Ruta R2
+        { name: 'Albrook Fields', tamanoId: 'albrook-fields-tamano', clinicaId: 'albrook-fields-clinica', icon: 'fas fa-store', ruta: 'R2' },
+        { name: 'Bella Vista', tamanoId: 'bella-vista-tamano', clinicaId: 'bella-vista-clinica', icon: 'fas fa-store', ruta: 'R2' },
+        { name: 'Plaza Emporio', tamanoId: 'plaza-emporio-tamano', clinicaId: 'plaza-emporio-clinica', icon: 'fas fa-store', ruta: 'R2' },
+        { name: 'Ocean Mall', tamanoId: 'ocean-mall-tamano', clinicaId: 'ocean-mall-clinica', icon: 'fas fa-store', ruta: 'R2' },
+        { name: 'Santa María', tamanoId: 'santa-maria-tamano', clinicaId: 'santa-maria-clinica', icon: 'fas fa-store', ruta: 'R2' },
+        // Ruta R3
+        { name: 'Calle 50', tamanoId: 'calle-50-tamano', clinicaId: 'calle-50-clinica', icon: 'fas fa-store', ruta: 'R3' },
+        { name: 'Coco del Mar', tamanoId: 'coco-del-mar-tamano', clinicaId: 'coco-del-mar-clinica', icon: 'fas fa-store', ruta: 'R3' },
+        { name: 'Versalles', tamanoId: 'versalles-tamano', clinicaId: 'versalles-clinica', icon: 'fas fa-store', ruta: 'R3' },
+        { name: 'Costa Verde', tamanoId: 'costa-verde-tamano', clinicaId: 'costa-verde-clinica', icon: 'fas fa-store', ruta: 'R3' },
+        // Otras ubicaciones
+        { name: 'David', tamanoId: 'david-tamano', clinicaId: 'david-clinica', icon: 'fas fa-store', ruta: 'Otros' }
+      ];
+
+      const resumenContainer = document.getElementById('resumen-tiendas');
+      resumenContainer.innerHTML = '';
+
+      // Agrupar tiendas por ruta
+      const rutasAgrupadas = {};
+      tiendas.forEach(tienda => {
+        if (!rutasAgrupadas[tienda.ruta]) {
+          rutasAgrupadas[tienda.ruta] = [];
+        }
+        rutasAgrupadas[tienda.ruta].push(tienda);
+      });
+
+      // Crear secciones por ruta
+      Object.keys(rutasAgrupadas).forEach(ruta => {
+        // Título de la ruta
+        const rutaTitulo = document.createElement('div');
+        rutaTitulo.style.cssText = `
+          grid-column: 1 / -1;
+          text-align: center;
+          margin: 20px 0 12px 0;
+        `;
+        rutaTitulo.innerHTML = `
+          <h4 style="color: var(--color-primary); margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fas fa-route"></i> ${ruta}
+          </h4>
+        `;
+        resumenContainer.appendChild(rutaTitulo);
+
+        // Tiendas de la ruta
+        rutasAgrupadas[ruta].forEach(tienda => {
+          const tamanoSelect = document.getElementById(tienda.tamanoId);
+          const clinicaCheck = document.getElementById(tienda.clinicaId);
+          
+          const tamano = tamanoSelect ? tamanoSelect.value : 'chica';
+          const tieneClinica = clinicaCheck ? clinicaCheck.checked : false;
+
+          const tamanoIcon = tamano === 'grande' ? '🏬' : '🏪';
+          const clinicaIcon = tieneClinica ? '🏥' : '❌';
+          const tamanoColor = tamano === 'grande' ? 'var(--color-success)' : 'var(--color-warning)';
+
+          const resumenCard = document.createElement('div');
+          resumenCard.style.cssText = `
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            border: 2px solid var(--color-border-primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          `;
+
+          resumenCard.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;">
+              <i class="${tienda.icon}" style="color: var(--color-primary); font-size: 1.2rem;"></i>
+              <strong style="color: var(--color-text-primary); font-size: 0.95rem;">${tienda.name}</strong>
+            </div>
+            <div style="margin-bottom: 8px;">
+              <span style="color: ${tamanoColor}; font-weight: 600;">
+                ${tamanoIcon} ${tamano.charAt(0).toUpperCase() + tamano.slice(1)}
+              </span>
+            </div>
+            <div>
+              <span style="color: ${tieneClinica ? 'var(--color-success)' : 'var(--color-text-secondary)'}; font-weight: 600;">
+                ${clinicaIcon} ${tieneClinica ? 'Con Clínica' : 'Sin Clínica'}
+              </span>
+            </div>
+          `;
+
+          resumenContainer.appendChild(resumenCard);
+        });
+      });
+    }
+
+    // Enhanced preset application to include store configurations
+    function applyPreset(presetType) {
+      const presets = {
+        conservative: {
+          meses_general: 0.8,
+          minimos_factor: 0.7,
+          factor_clinica: 1.2,
+          stock_adicional_clinica: 3
+        },
+        balanced: {
+          meses_general: 1.0,
+          minimos_factor: 1.0,
+          factor_clinica: 1.5,
+          stock_adicional_clinica: 5
+        },
+        aggressive: {
+          meses_general: 1.5,
+          minimos_factor: 1.3,
+          factor_clinica: 2.0,
+          stock_adicional_clinica: 8
+        },
+        seasonal: {
+          meses_general: 2.0,
+          minimos_factor: 1.5,
+          factor_clinica: 2.5,
+          stock_adicional_clinica: 10
+        }
+      };
+      
+      const preset = presets[presetType];
+      if (!preset) return;
+      
+      // Apply general months
+      const generalSlider = document.getElementById('meses-general');
+      if (generalSlider) {
+        generalSlider.value = preset.meses_general;
+        updateSliderValue('meses-general', 'meses-general-value');
+      }
+
+      // Apply clinic factor
+      const clinicaFactorSlider = document.getElementById('factor-clinica');
+      if (clinicaFactorSlider) {
+        clinicaFactorSlider.value = preset.factor_clinica;
+        updateSliderValue('factor-clinica', 'factor-clinica-value');
+      }
+
+      // Apply additional clinic stock
+      const stockClinicaSlider = document.getElementById('stock-adicional-clinica');
+      if (stockClinicaSlider) {
+        stockClinicaSlider.value = preset.stock_adicional_clinica;
+        updateSliderValue('stock-adicional-clinica', 'stock-adicional-clinica-value');
+      }
+      
+      // Apply to category sliders (simplified example)
+      document.querySelectorAll('.slider').forEach(slider => {
+        if (slider.name && slider.name.includes('meses_inventario')) {
+          slider.value = (parseFloat(slider.value) * preset.meses_general).toFixed(1);
+          const valueId = slider.id + '-value';
+          if (document.getElementById(valueId)) {
+            updateSliderValue(slider.id, valueId);
+          }
+        }
+      });
+      
+      showStatus(`Preset "${presetType}" aplicado correctamente`, 'success');
+    }
+  </script>
+</body>
+</html>

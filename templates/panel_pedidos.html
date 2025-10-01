@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Subir TXT | Panel de Pedidos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/static/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-bg: #fafafa;
+      --color-header-bg: #fff;
+      --color-primary: #f7b104;
+      --color-primary-light: #f9c94d;
+      --color-text-primary: #222;
+      --color-text-secondary: #555;
+      --color-border-primary: #f7b104cc;
+      --font-body: 'Inter', sans-serif;
+      --border-radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header, footer {
+      width: 100vw;
+      left: 0;
+      box-sizing: border-box;
+      background: var(--color-header-bg);
+      border-color: var(--color-primary);
+      z-index: 100;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 3px solid var(--color-primary);
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    header > div {
+      width: 100%;
+      max-width: 1400px;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .logo {
+      height: 64px;
+      cursor: pointer;
+      filter: none;
+      transition: transform var(--transition);
+      border-radius: 8px;
+    }
+
+    .logo:hover,
+    .logo:focus {
+      transform: scale(1.1);
+      outline: none;
+    }
+
+    nav.menu-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    nav.menu-buttons button {
+      background: transparent;
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+    nav.menu-buttons button i {
+      font-size: 1.1rem;
+    }
+    nav.menu-buttons button:hover,
+    nav.menu-buttons button:focus {
+      background-color: var(--color-primary);
+      color: #222;
+      border-color: var(--color-primary);
+      outline: none;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1400px;
+      padding: 48px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-primary);
+    }
+    h1 i {
+      font-size: 2.8rem;
+      color: var(--color-primary);
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 32px 40px;
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 800px;
+      box-sizing: border-box;
+      border: 2px solid var(--color-border-primary);
+      box-shadow: 0 0 12px var(--color-border-primary);
+      margin-bottom: 40px;
+      color: var(--color-text-primary);
+    }
+
+    .form-container h2 {
+      color: var(--color-primary);
+      margin-bottom: 24px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    input[type="file"] {
+      background: #fafafa;
+      border: 1.5px solid var(--color-border-primary);
+      color: var(--color-text-primary);
+      padding: 14px;
+      border-radius: 8px;
+      width: 100%;
+      margin-bottom: 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.3s ease;
+    }
+    input[type="file"]:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 6px var(--color-primary-light);
+    }
+
+    .btn {
+      background: var(--color-primary);
+      color: #222;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 26px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn i {
+      font-size: 1.4rem;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: var(--color-primary-light);
+      outline: none;
+      transform: scale(1.05);
+    }
+
+    #log-box {
+      margin-top: 20px;
+      background: #fafafa;
+      border: 1.5px solid var(--color-border-primary);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 14px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: none;
+      color: var(--color-primary);
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .historial-box {
+      background: #fff;
+      padding: 24px 28px;
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 1350px;
+      border: 2px solid var(--color-border-primary);
+      box-sizing: border-box;
+      color: var(--color-text-primary);
+      user-select: none;
+    }
+
+    .historial-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .historial-box h2 {
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin: 0;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    .historial-box h2 i {
+      font-size: 1.6rem;
+      color: var(--color-primary);
+    }
+
+    .historial-stats {
+      background: var(--color-primary-light);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .historial-search {
+      position: relative;
+      min-width: 250px;
+    }
+
+    .historial-search input {
+      width: 100%;
+      padding: 10px 40px 10px 16px;
+      border: 1.5px solid var(--color-border-primary);
+      border-radius: 25px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .historial-search input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 6px var(--color-primary-light);
+    }
+
+    .historial-search i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-primary);
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--color-primary);
+      color: #222;
+    }
+
+    .historial-table {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .historial-header,
+    .historial-row {
+      display: grid;
+      grid-template-columns: 3.5fr 1.2fr 1.4fr 1fr 1fr 1.2fr 1fr;
+      padding: 12px 16px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .historial-header {
+      background: var(--color-primary-light);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      border-bottom: 2px solid var(--color-border-primary);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .historial-header span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    .historial-header span:hover {
+      color: var(--color-primary);
+    }
+
+    .historial-header .sort-icon {
+      opacity: 0.5;
+      font-size: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .historial-header .sort-active {
+      opacity: 1;
+      color: var(--color-primary);
+    }
+
+    .historial-row {
+      background: #fafafa;
+      border-bottom: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+      color: var(--color-text-primary);
+    }
+
+    .historial-row:hover {
+      background: var(--color-primary-light);
+      color: #222;
+      transform: scale(1.01);
+      box-shadow: 0 2px 8px rgba(247, 177, 4, 0.2);
+    }
+
+    .historial-row:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .historial-row:nth-child(even):hover {
+      background: var(--color-primary-light);
+    }
+
+    .historial-row span {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .historial-row span i {
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .filename-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .filename-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 300px;
+      cursor: help;
+      transition: all 0.3s ease;
+    }
+
+    .filename-text:hover {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .file-extension {
+      background: var(--color-primary);
+      color: #222;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .size-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .size-bar {
+      width: 40px;
+      height: 6px;
+      background: #e9ecef;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .size-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #28a745, var(--color-primary), #dc3545);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .date-cell {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .lines-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .tooltip {
+      position: absolute;
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #333 transparent transparent transparent;
+    }
+
+    .filename-cell:hover .tooltip {
+      opacity: 1;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .historial-row:hover .action-buttons {
+      opacity: 1;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-primary);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .action-btn:hover {
+      background: var(--color-primary);
+      color: #222;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--color-text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: var(--color-border-primary);
+      margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+
+    .loading-skeleton {
+      animation: skeleton-loading 1.5s infinite;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+    }
+
+    @keyframes skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .sin-historial {
+      color: var(--color-text-secondary);
+      font-size: 16px;
+      text-align: center;
+      margin-top: 20px;
+      user-select: none;
+    }
+
+    footer {
+      padding: 16px 48px;
+      border-top: 3px solid var(--color-primary);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      header > div {
+        padding: 0 20px;
+      }
+      footer {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+      }
+      nav.menu-buttons {
+        gap: 12px;
+      }
+      nav.menu-buttons button {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+      main {
+        padding: 40px 16px 80px;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .form-container {
+        padding: 24px 20px;
+      }
+      .btn {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+      #log-box {
+        max-height: 180px;
+      }
+      
+      .historial-box {
+        padding: 20px 16px;
+        max-width: 100%;
+      }
+      
+      .historial-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      
+      .historial-controls > div:first-child {
+        text-align: center;
+      }
+      
+      .historial-search {
+        min-width: auto;
+      }
+      
+      .filter-buttons {
+        justify-content: center;
+        gap: 6px;
+      }
+      
+      .filter-btn {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+      }
+      
+      .historial-header,
+      .historial-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+        text-align: left;
+      }
+      
+      .historial-header {
+        display: none;
+      }
+      
+      .historial-row {
+        display: block;
+        background: white;
+        border: 1px solid var(--color-border-primary);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      
+      .historial-row span {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 14px;
+      }
+      
+      .historial-row span:last-child {
+        border-bottom: none;
+        justify-content: center;
+        padding-top: 12px;
+      }
+      
+      .historial-row span::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--color-primary);
+        min-width: 80px;
+      }
+      
+      .filename-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      
+      .filename-text {
+        max-width: 200px;
+        font-size: 13px;
+      }
+      
+      .file-extension {
+        align-self: flex-end;
+      }
+      
+      .status-badge {
+        font-size: 0.75rem;
+        padding: 3px 6px;
+      }
+      
+      .action-buttons {
+        opacity: 1;
+        justify-content: center;
+        gap: 12px;
+      }
+      
+      .action-btn {
+        font-size: 1rem;
+        padding: 8px;
+      }
+      
+      .empty-state {
+        padding: 40px 20px;
+      }
+      
+      .empty-state i {
+        font-size: 3rem;
+      }
+      
+      #mapping-modal > div {
+        max-width: 95%;
+        padding: 20px;
+      }
+      
+      .mapping-buttons {
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .btn-mapping {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Añadir labels para móvil */
+    @media (max-width: 700px) {
+      .historial-row span:nth-child(1)::before { content: "Archivo: "; }
+      .historial-row span:nth-child(2)::before { content: "Usuario: "; }
+      .historial-row span:nth-child(3)::before { content: "Fecha: "; }
+      .historial-row span:nth-child(4)::before { content: "Tamaño: "; }
+      .historial-row span:nth-child(5)::before { content: "Líneas: "; }
+      .historial-row span:nth-child(6)::before { content: "Estado: "; }
+      .historial-row span:nth-child(7)::before { content: ""; }
+    }
+
+    /* Animaciones adicionales */
+    .historial-row {
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: var(--color-primary-light);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.3s ease;
+      z-index: -1;
+    }
+
+    .filter-btn:hover::before {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Mejoras de accesibilidad */
+    .historial-row:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .action-btn:focus {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* Estados de carga */
+    .historial-table.loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .historial-table.loading .historial-row {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Modal para mapeo mejorado */
+    #mapping-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    #mapping-modal.active {
+      display: flex;
+    }
+    #mapping-modal > div {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 900px;
+      width: 95%;
+      padding: 32px;
+      box-sizing: border-box;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 3px solid var(--color-primary);
+      transform: scale(0.9);
+      animation: modalSlideIn 0.3s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes modalSlideIn {
+      from { transform: scale(0.8) translateY(-20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    
+    #mapping-modal h2 {
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #mapping-modal h2 i {
+      color: #e74c3c;
+      font-size: 2rem;
+    }
+    
+    .mapping-description {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      color: #856404;
+    }
+    .mapping-description strong {
+      color: var(--color-primary);
+    }
+    
+    .file-preview {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .file-preview-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+    
+    #columns-container > div {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    #columns-container > div:hover {
+      background: #e3f2fd;
+      border-color: var(--color-primary);
+    }
+    
+    #columns-container label {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+    #columns-container label i {
+      color: var(--color-primary);
+    }
+    
+    #columns-container select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid var(--color-border-primary);
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    #columns-container select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 6px var(--color-primary-light);
+    }
+    #columns-container select option {
+      padding: 8px;
+    }
+    
+    .mapping-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    
+    .btn-mapping {
+      background: var(--color-primary);
+      color: #222;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+    .btn-mapping:hover {
+      background: var(--color-primary-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(247, 177, 4, 0.3);
+    }
+    
+    .btn-mapping.cancel {
+      background: #6c757d;
+      color: white;
+    }
+    .btn-mapping.cancel:hover {
+      background: #5a6268;
+      box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+    }
+    
+    .mapping-help {
+      background: #d1ecf1;
+      border: 1px solid #bee5eb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+      color: #0c5460;
+      font-size: 0.9rem;
+    }
+    .mapping-help i {
+      color: #17a2b8;
+      margin-right: 8px;
+    }
+
+    /* Modal para corrección de códigos de barras */
+    #correction-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999 !important;
+      backdrop-filter: blur(4px);
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    #correction-modal.active {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    #correction-modal > div {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 32px;
+      width: 90%;
+      max-width: 700px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: modalSlideIn 0.3s ease-out forwards;
+    }
+
+    .invalid-item {
+      background: #fff5f5;
+      border: 1px solid #fed7d7;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .invalid-item-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #e53e3e;
+    }
+    .invalid-item-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .invalid-item-info span {
+      color: #666;
+    }
+    .correction-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .correction-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(247, 177, 4, 0.1);
+    }
+
+    /* Modal para editor de códigos de barras */
+    #barcode-editor-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    #barcode-editor-modal.active {
+      display: flex;
+    }
+    #barcode-editor-modal > div {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 1000px;
+      width: 95%;
+      padding: 32px;
+      box-sizing: border-box;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 3px solid var(--color-primary);
+    }
+
+    .barcode-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .barcode-editor-header h2 {
+      color: var(--color-primary);
+      margin: 0;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .barcode-errors-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .barcode-errors-table th,
+    .barcode-errors-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .barcode-errors-table th {
+      background: var(--color-primary-light);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      font-size: 0.9rem;
+    }
+
+    .barcode-errors-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .barcode-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 2px solid #dc3545;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    .barcode-input.valid {
+      border-color: #28a745;
+      background: #d4edda;
+    }
+
+    .barcode-input.checking {
+      border-color: #ffc107;
+      background: #fff3cd;
+    }
+
+    .product-suggestions {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .product-suggestions.active {
+      display: block;
+    }
+
+    .suggestion-item {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .suggestion-item:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+    }
+
+    .suggestion-barcode {
+      font-family: monospace;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .barcode-editor-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .corrections-summary {
+      background: #e3f2fd;
+      border: 1px solid #b3d7ff;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .corrections-counter {
+      background: var(--color-primary);
+      color: #222;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <img src="/static/logo.png" alt="Black Dog" class="logo" tabindex="0" />
+      <nav class="menu-buttons" role="navigation" aria-label="Menú principal">
+        <button onclick="location.href='/index'" aria-label="Ir a inicio"><i class="fas fa-home"></i> Inicio</button>
+        {% if user_is_admin %}
+        <button onclick="location.href='/usuarios'" aria-label="Gestión de usuarios"><i class="fas fa-users-cog"></i> Usuarios</button>
+        {% endif %}
+        <button onclick="location.href='/ajustes'" aria-label="Ajustes"><i class="fas fa-sliders-h"></i> Ajustes</button>
+        <button onclick="location.href='/logout'" aria-label="Cerrar sesión"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1><i class="fas fa-file-import"></i> Subir Archivos TXT</h1>
+
+    <div class="form-container">
+      <h2><i class="fas fa-file-lines"></i> Selecciona uno o más archivos .txt</h2>
+      <form id="upload-form">
+        <input type="file" id="archivos_txt" name="archivos_txt" multiple accept=".txt" required>
+        <button type="submit" class="btn" id="btn-upload"><i class="fas fa-upload"></i> Subir Archivos</button>
+        
+
+      </form>
+
+      <div id="log-box" aria-live="polite" role="log">
+        <div id="log-content">Esperando archivos...</div>
+      </div>
+    </div>
+
+    <div class="historial-box" aria-live="polite" aria-atomic="true" tabindex="0">
+      <div class="historial-controls">
+        <div>
+          <h2><i class="fas fa-history"></i> Historial de Archivos Subidos</h2>
+          <div class="historial-stats" id="historial-stats">
+            <i class="fas fa-chart-bar"></i>
+            <span id="stats-total">{{ historial_txt|length if historial_txt else 0 }}</span> archivos
+            <span id="stats-separator">•</span>
+            <span id="stats-success">{{ historial_txt|selectattr('error', 'equalto', false)|list|length if historial_txt else 0 }}</span> exitosos
+            <span id="stats-errors">{{ historial_txt|selectattr('error', 'equalto', true)|list|length if historial_txt else 0 }}</span> errores
+          </div>
+        </div>
+        
+        <div class="historial-search">
+          <input type="text" id="search-input" placeholder="Buscar archivos..." />
+          <i class="fas fa-search" id="search-icon"></i>
+        </div>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">
+          <i class="fas fa-list"></i> Todos
+        </button>
+        <button class="filter-btn" data-filter="success">
+          <i class="fas fa-check-circle"></i> Exitosos
+        </button>
+        <button class="filter-btn" data-filter="error">
+          <i class="fas fa-times-circle"></i> Con Errores
+        </button>
+        <button class="filter-btn" data-filter="recent">
+          <i class="fas fa-clock"></i> Recientes
+        </button>
+        <button class="filter-btn" data-filter="large">
+          <i class="fas fa-weight-hanging"></i> Grandes
+        </button>
+      </div>
+
+      {% if historial_txt and historial_txt|length > 0 %}
+      <div class="historial-table">
+        <div class="historial-header">
+          <span data-sort="nombre">
+            <i class="fas fa-file-alt"></i> Archivo 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span data-sort="usuario">
+            <i class="fas fa-user"></i> Usuario 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span data-sort="fecha">
+            <i class="fas fa-calendar"></i> Fecha 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span data-sort="tamano">
+            <i class="fas fa-hdd"></i> Tamaño 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span data-sort="lineas">
+            <i class="fas fa-list-ol"></i> Líneas 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span data-sort="estado">
+            <i class="fas fa-flag"></i> Estado 
+            <i class="fas fa-sort sort-icon" data-direction="none"></i>
+          </span>
+          <span>
+            <i class="fas fa-cogs"></i> Acciones
+          </span>
+        </div>
+        
+        <div id="historial-rows">
+          {% for txt in historial_txt %}
+            <div class="historial-row" 
+                 data-nombre="{{ txt.nombre }}" 
+                 data-usuario="{{ txt.usuario }}" 
+                 data-fecha="{{ txt.fecha }}" 
+                 data-tamano="{{ txt.tamano_kb }}" 
+                 data-lineas="{{ txt.lineas }}"
+                 data-estado="{{ 'error' if txt.error else 'success' }}"
+                 data-status="{{ txt.status or ('Error' if txt.error else 'Exitoso') }}"
+                 data-error-details="{{ txt.error_details or '' }}"
+                 data-transfers="{{ txt.transfers_created or 0 }}">
+              
+              <span class="filename-cell">
+                <i class="fas fa-file-alt"></i>
+                <div class="filename-text" title="{{ txt.nombre }}">{{ txt.nombre }}</div>
+                <div class="file-extension">TXT</div>
+                <div class="tooltip">{{ txt.nombre }}</div>
+              </span>
+              
+              <span>
+                <i class="fas fa-user-circle"></i>
+                {{ txt.usuario }}
+              </span>
+              
+              <span class="date-cell">
+                <i class="fas fa-clock"></i>
+                {{ txt.fecha }}
+              </span>
+              
+              <span class="size-indicator">
+                <div class="size-bar">
+                  <div class="size-bar-fill" style="width: {{ (txt.tamano_kb / 1000 * 100) | round(0) }}%"></div>
+                </div>
+                {{ txt.tamano_kb }} KB
+              </span>
+              
+              <span class="lines-indicator">
+                <i class="fas fa-list-ol"></i>
+                {{ "{:,}".format(txt.lineas) if txt.lineas else 0 }}
+              </span>
+              
+              <span>
+                {% if txt.error %}
+                  <div class="status-badge status-error" 
+                       title="{{ txt.error_details if txt.error_details else 'Error en el procesamiento' }}">
+                    <i class="fas fa-times-circle"></i> {{ txt.status or "Error" }}
+                  </div>
+                {% else %}
+                  <div class="status-badge status-success" 
+                       title="Archivo procesado correctamente{% if txt.transfers_created %} - {{ txt.transfers_created }} transferencias creadas{% endif %}">
+                    <i class="fas fa-check-circle"></i> {{ txt.status or "Exitoso" }}
+                  </div>
+                {% endif %}
+              </span>
+              
+              <span class="action-buttons">
+                <button class="action-btn" title="Ver detalles" onclick="showFileDetails('{{ txt.nombre }}')">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="action-btn" title="Descargar" onclick="downloadFile('{{ txt.nombre }}')">
+                  <i class="fas fa-download"></i>
+                </button>
+                {% if txt.error %}
+                <button class="action-btn" title="Reprocesar" onclick="reprocessFile('{{ txt.nombre }}')">
+                  <i class="fas fa-redo"></i>
+                </button>
+                {% endif %}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+        <div class="empty-state" id="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>No hay archivos subidos</h3>
+          <p>Los archivos que subas aparecerán aquí con información detallada del procesamiento.</p>
+        </div>
+      {% endif %}
+      
+      <div id="no-results" class="empty-state" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3>No se encontraron resultados</h3>
+        <p>Intenta con términos de búsqueda diferentes o ajusta los filtros.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Black Dog Panamá. Todos los derechos reservados.
+  </footer>
+
+  <!-- Modal mejorado para mapeo de columnas -->
+  <div id="mapping-modal" role="dialog" aria-modal="true" aria-labelledby="mapping-title">
+    <div>
+      <h2 id="mapping-title"><i class="fas fa-exclamation-triangle"></i> Formato TXT No Reconocido</h2>
+      
+      <div class="mapping-description">
+        <strong>¡Atención!</strong> El sistema no pudo identificar automáticamente el formato del archivo. 
+        Por favor, revisa la vista previa y asigna manualmente qué columna corresponde a cada campo requerido.
+      </div>
+
+      <!-- Vista previa del archivo -->
+      <div id="file-preview-section" style="display: none;">
+        <div class="file-preview-title"><i class="fas fa-eye"></i> Vista previa del archivo:</div>
+        <div class="file-preview" id="file-preview-content"></div>
+      </div>
+      
+      <form id="mapping-form">
+        <div id="columns-container"></div>
+        
+        <div class="mapping-help">
+          <i class="fas fa-info-circle"></i>
+          <strong>Ayuda:</strong> Asegúrate de que cada campo obligatorio tenga asignada una columna del archivo. 
+          Los campos <strong>COD_BARRA</strong>, <strong>CANTIDAD</strong> y <strong>TIENDA</strong> son requeridos para el procesamiento.
+        </div>
+        
+        <div class="mapping-buttons">
+          <button type="submit" class="btn-mapping">
+            <i class="fas fa-check"></i> Procesar con Mapeo
+          </button>
+          <button type="button" id="mapping-cancel" class="btn-mapping cancel">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para corrección de códigos de barras -->
+  <div id="correction-modal" role="dialog" aria-modal="true" aria-labelledby="correction-title">
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; border-bottom: 2px solid var(--color-primary); padding-bottom: 15px;">
+        <h2 id="correction-title" style="margin: 0; font-weight: 600; color: var(--color-text-primary);">
+          <i class="fas fa-exclamation-triangle" style="color: #f39c12; margin-right: 8px;"></i>
+          Códigos de Barras No Encontrados
+        </h2>
+        <button type="button" id="correction-close" aria-label="Cerrar modal" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #999; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <p style="margin: 0 0 15px 0; color: var(--color-text-secondary); font-size: 15px;">
+          Se encontraron códigos de barras que no existen en Odoo. Puedes corregirlos aquí o continuar sin ellos.
+        </p>
+      </div>
+
+      <div id="invalid-items-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+        <!-- Los elementos se llenarán dinámicamente -->
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button type="button" id="continue-without-invalid" class="btn-mapping cancel">
+          <i class="fas fa-forward"></i> Continuar Sin Elementos Inválidos
+        </button>
+        <button type="button" id="apply-corrections" class="btn-mapping">
+          <i class="fas fa-check"></i> Aplicar Correcciones
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("upload-form");
+    const input = document.getElementById("archivos_txt");
+    const logBox = document.getElementById("log-box");
+    const logContent = document.getElementById("log-content");
+    const btn = document.getElementById("btn-upload");
+
+    // Modal y elementos para mapeo
+    const mappingModal = document.getElementById('mapping-modal');
+    const columnsContainer = document.getElementById('columns-container');
+    const mappingForm = document.getElementById('mapping-form');
+    const mappingCancel = document.getElementById('mapping-cancel');
+    const filePreviewSection = document.getElementById('file-preview-section');
+    const filePreviewContent = document.getElementById('file-preview-content');
+
+    // Modal y elementos para corrección de códigos de barras
+    const correctionModal = document.getElementById('correction-modal');
+    const correctionClose = document.getElementById('correction-close');
+    const invalidItemsContainer = document.getElementById('invalid-items-container');
+    const continueWithoutInvalid = document.getElementById('continue-without-invalid');
+    const applyCorrections = document.getElementById('apply-corrections');
+    
+    // Variable para almacenar datos de corrección
+    let currentInvalidItems = [];
+    let currentOriginalFilename = '';
+
+    // Elementos del historial supercargado
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const historialRows = document.getElementById('historial-rows');
+    const noResults = document.getElementById('no-results');
+    const sortHeaders = document.querySelectorAll('[data-sort]');
+    const statsTotal = document.getElementById('stats-total');
+    const statsSuccess = document.getElementById('stats-success');
+    const statsErrors = document.getElementById('stats-errors');
+
+    // Campos esperados para mapear con iconos y descripciones
+    const expectedFields = [
+      {
+        name: 'COD_BARRA',
+        label: 'Código de Barras',
+        icon: 'fas fa-barcode',
+        description: 'Identificador único del producto'
+      },
+      {
+        name: 'CANTIDAD',
+        label: 'Cantidad',
+        icon: 'fas fa-sort-numeric-up',
+        description: 'Número de unidades del producto'
+      },
+      {
+        name: 'TIENDA',
+        label: 'Tienda/Sucursal',
+        icon: 'fas fa-store',
+        description: 'Ubicación o punto de venta'
+      }
+    ];
+
+    // Variables para estado
+    let lastUploadedFiles = null;
+    let lastDetectedColumns = [];
+    let currentFilePreview = '';
+    let allRows = [];
+    let filteredRows = [];
+    let currentFilter = 'all';
+    let currentSort = { field: null, direction: 'none' };
+
+    // Inicialización
+    logBox.style.display = "none";
+    initializeHistorial();
+
+    // ========== FUNCIONES DEL HISTORIAL SUPERCARGADO ==========
+
+    function initializeHistorial() {
+      if (historialRows) {
+        allRows = Array.from(historialRows.children);
+        filteredRows = [...allRows];
+        setupEventListeners();
+        updateStats();
+        truncateFileNames();
+      }
+    }
+
+    function setupEventListeners() {
+      // Búsqueda en tiempo real
+      if (searchInput) {
+        searchInput.addEventListener('input', debounce(handleSearch, 300));
+      }
+
+      // Filtros
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => handleFilter(btn.dataset.filter));
+      });
+
+      // Ordenamiento
+      sortHeaders.forEach(header => {
+        header.addEventListener('click', () => handleSort(header.dataset.sort));
+      });
+
+      // Limpiar búsqueda al hacer clic en el icono
+      document.getElementById('search-icon')?.addEventListener('click', clearSearch);
+    }
+
+    function truncateFileNames() {
+      document.querySelectorAll('.filename-text').forEach(element => {
+        const fullName = element.getAttribute('title');
+        if (fullName && fullName.length > 40) {
+          const extension = fullName.split('.').pop();
+          const nameWithoutExt = fullName.substring(0, fullName.lastIndexOf('.'));
+          const truncated = nameWithoutExt.length > 35 
+            ? nameWithoutExt.substring(0, 35) + '...' + (extension ? '.' + extension : '')
+            : fullName;
+          element.textContent = truncated;
+        }
+      });
+    }
+
+    function handleSearch() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      
+      if (searchTerm === '') {
+        filteredRows = allRows.filter(row => matchesCurrentFilter(row));
+      } else {
+        filteredRows = allRows.filter(row => {
+          const nombre = row.dataset.nombre.toLowerCase();
+          const usuario = row.dataset.usuario.toLowerCase();
+          const fecha = row.dataset.fecha.toLowerCase();
+          
+          return (nombre.includes(searchTerm) || 
+                  usuario.includes(searchTerm) || 
+                  fecha.includes(searchTerm)) && 
+                 matchesCurrentFilter(row);
+        });
+      }
+
+      updateDisplay();
+      highlightSearchTerms(searchTerm);
+    }
+
+    function handleFilter(filter) {
+      // Actualizar botones
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+      
+      currentFilter = filter;
+      
+      // Aplicar filtro
+      filteredRows = allRows.filter(row => matchesCurrentFilter(row));
+      
+      // Aplicar búsqueda si existe
+      const searchTerm = searchInput?.value.toLowerCase().trim();
+      if (searchTerm) {
+        filteredRows = filteredRows.filter(row => {
+          const nombre = row.dataset.nombre.toLowerCase();
+          const usuario = row.dataset.usuario.toLowerCase();
+          const fecha = row.dataset.fecha.toLowerCase();
+          
+          return nombre.includes(searchTerm) || 
+                 usuario.includes(searchTerm) || 
+                 fecha.includes(searchTerm);
+        });
+      }
+
+      updateDisplay();
+    }
+
+    function matchesCurrentFilter(row) {
+      const estado = row.dataset.estado;
+      const fecha = new Date(row.dataset.fecha);
+      const tamano = parseInt(row.dataset.tamano);
+      const now = new Date();
+      const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+
+      switch (currentFilter) {
+        case 'success': return estado === 'success';
+        case 'error': return estado === 'error';
+        case 'recent': return fecha >= yesterday;
+        case 'large': return tamano > 500; // Archivos > 500KB
+        case 'all':
+        default: return true;
+      }
+    }
+
+    function handleSort(field) {
+      const header = document.querySelector(`[data-sort="${field}"]`);
+      const icon = header.querySelector('.sort-icon');
+      
+      // Resetear otros iconos
+      sortHeaders.forEach(h => {
+        if (h !== header) {
+          const otherIcon = h.querySelector('.sort-icon');
+          otherIcon.className = 'fas fa-sort sort-icon';
+          otherIcon.dataset.direction = 'none';
+        }
+      });
+
+      // Determinar nueva dirección
+      let newDirection;
+      if (currentSort.field !== field || currentSort.direction === 'none') {
+        newDirection = 'asc';
+      } else if (currentSort.direction === 'asc') {
+        newDirection = 'desc';
+      } else {
+        newDirection = 'asc';
+      }
+
+      currentSort = { field, direction: newDirection };
+
+      // Actualizar icono
+      icon.className = `fas fa-sort-${newDirection === 'asc' ? 'up' : 'down'} sort-icon sort-active`;
+      icon.dataset.direction = newDirection;
+
+      // Ordenar filas
+      filteredRows.sort((a, b) => {
+        let aVal = a.dataset[field];
+        let bVal = b.dataset[field];
+
+        // Conversiones específicas por tipo
+        if (field === 'fecha') {
+          aVal = new Date(aVal).getTime();
+          bVal = new Date(bVal).getTime();
+        } else if (field === 'tamano' || field === 'lineas') {
+          aVal = parseInt(aVal) || 0;
+          bVal = parseInt(bVal) || 0;
+        } else {
+          aVal = aVal.toLowerCase();
+          bVal = bVal.toLowerCase();
+        }
+
+        if (aVal < bVal) return newDirection === 'asc' ? -1 : 1;
+        if (aVal > bVal) return newDirection === 'asc' ? 1 : -1;
+        return 0;
+      });
+
+      updateDisplay();
+    }
+
+    function updateDisplay() {
+      if (!historialRows) return;
+
+      // Limpiar contenedor
+      historialRows.innerHTML = '';
+
+      if (filteredRows.length === 0) {
+        noResults.style.display = 'block';
+        document.querySelector('.historial-table').style.display = 'none';
+      } else {
+        noResults.style.display = 'none';
+        document.querySelector('.historial-table').style.display = 'block';
+        
+        // Mostrar filas filtradas
+        filteredRows.forEach(row => {
+          historialRows.appendChild(row);
+        });
+        
+        // Aplicar efectos de animación
+        filteredRows.forEach((row, index) => {
+          row.style.animationDelay = `${index * 0.05}s`;
+          row.style.animation = 'none';
+          row.offsetHeight; // Trigger reflow
+          row.style.animation = 'fadeInUp 0.5s ease forwards';
+        });
+      }
+
+      updateStats();
+      truncateFileNames();
+    }
+
+    function updateStats() {
+      const total = filteredRows.length;
+      const success = filteredRows.filter(row => row.dataset.estado === 'success').length;
+      const errors = total - success;
+
+      if (statsTotal) statsTotal.textContent = total;
+      if (statsSuccess) statsSuccess.textContent = success;
+      if (statsErrors) statsErrors.textContent = errors;
+    }
+
+    function highlightSearchTerms(term) {
+      if (!term) return;
+
+      filteredRows.forEach(row => {
+        const textElements = row.querySelectorAll('.filename-text');
+        textElements.forEach(element => {
+          const original = element.getAttribute('title') || element.textContent;
+          const highlighted = original.replace(
+            new RegExp(`(${escapeRegex(term)})`, 'gi'),
+            '<mark style="background: var(--color-primary-light); color: #222;">$1</mark>'
+          );
+          element.innerHTML = highlighted.length > 40 
+            ? highlighted.substring(0, 40) + '...'
+            : highlighted;
+        });
+      });
+    }
+
+    function clearSearch() {
+      if (searchInput) {
+        searchInput.value = '';
+        handleSearch();
+      }
+    }
+
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    function escapeRegex(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // ========== FUNCIONES DE ACCIONES DE ARCHIVOS ==========
+
+    function showFileDetails(filename) {
+      // Buscar la fila del archivo para obtener todos los datos
+      const row = Array.from(document.querySelectorAll('.historial-row')).find(r => 
+        r.getAttribute('data-nombre') === filename
+      );
+      
+      if (!row) {
+        alert('No se encontraron detalles del archivo');
+        return;
+      }
+      
+      const data = {
+        nombre: row.getAttribute('data-nombre'),
+        usuario: row.getAttribute('data-usuario'),
+        fecha: row.getAttribute('data-fecha'),
+        tamano: row.getAttribute('data-tamano'),
+        lineas: row.getAttribute('data-lineas'),
+        estado: row.getAttribute('data-estado'),
+        status: row.getAttribute('data-status'),
+        errorDetails: row.getAttribute('data-error-details'),
+        transfers: row.getAttribute('data-transfers')
+      };
+      
+      const isError = data.estado === 'error';
+      const statusColor = isError ? '#dc3545' : '#28a745';
+      const statusIcon = isError ? 'fas fa-times-circle' : 'fas fa-check-circle';
+      
+      const modal = document.createElement('div');
+      modal.innerHTML = `
+        <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; align-items: center; justify-content: center;" onclick="this.remove()">
+          <div style="background: white; padding: 32px; border-radius: 16px; max-width: 600px; width: 90%; border: 3px solid var(--color-primary);" onclick="event.stopPropagation()">
+            <h3 style="color: var(--color-primary); margin-bottom: 24px; font-size: 1.5rem; display: flex; align-items: center; gap: 12px;">
+              <i class="fas fa-file-alt"></i> Detalles del Archivo
+            </h3>
+            
+            <div style="margin-bottom: 20px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div>
+                  <strong style="color: var(--color-text-secondary);">📄 Nombre:</strong><br>
+                  <span style="font-family: monospace; background: #f8f9fa; padding: 4px 8px; border-radius: 4px;">${data.nombre}</span>
+                </div>
+                <div>
+                  <strong style="color: var(--color-text-secondary);">👤 Usuario:</strong><br>
+                  <span>${data.usuario}</span>
+                </div>
+                <div>
+                  <strong style="color: var(--color-text-secondary);">📅 Fecha:</strong><br>
+                  <span>${data.fecha}</span>
+                </div>
+                <div>
+                  <strong style="color: var(--color-text-secondary);">💾 Tamaño:</strong><br>
+                  <span>${data.tamano} KB</span>
+                </div>
+                <div>
+                  <strong style="color: var(--color-text-secondary);">📊 Líneas:</strong><br>
+                  <span>${Number(data.lineas).toLocaleString()}</span>
+                </div>
+                <div>
+                  <strong style="color: var(--color-text-secondary);">📦 Transferencias:</strong><br>
+                  <span>${data.transfers || '0'}</span>
+                </div>
+              </div>
+              
+              <div style="margin-top: 20px;">
+                <strong style="color: var(--color-text-secondary);">🏷️ Estado:</strong><br>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                  <i class="${statusIcon}" style="color: ${statusColor};"></i>
+                  <span style="font-weight: 600; color: ${statusColor};">${data.status}</span>
+                </div>
+                ${isError && data.errorDetails ? `
+                  <div style="margin-top: 12px; padding: 12px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; color: #721c24;">
+                    <strong>📋 Detalles del error:</strong><br>
+                    <span style="font-size: 0.9rem;">${data.errorDetails}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 24px;">
+              <button onclick="this.closest('div').parentElement.remove()" 
+                      style="background: var(--color-primary); color: #222; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">
+                <i class="fas fa-times"></i> Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function downloadFile(filename) {
+      // Simular descarga - en implementación real, sería una llamada al servidor
+      const link = document.createElement('a');
+      link.href = `/download/${encodeURIComponent(filename)}`;
+      link.download = filename;
+      link.click();
+    }
+
+    function reprocessFile(filename) {
+      if (confirm(`¿Estás seguro de que deseas reprocesar el archivo "${filename}"?`)) {
+        // Simular reprocesamiento - en implementación real, sería una llamada al servidor
+        alert(`Reprocesando archivo: ${filename}`);
+      }
+    }
+
+    // ========== FUNCIONES ORIGINALES DE MAPEO Y SUBIDA ==========
+
+    function readFilePreview(files) {
+      if (files && files.length > 0) {
+        const file = files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const content = e.target.result;
+          const lines = content.split('\n').slice(0, 10);
+          currentFilePreview = lines.join('\n');
+          if (lines.length === 10) {
+            currentFilePreview += '\n... (archivo continúa)';
+          }
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function openMappingModal(columns, fileName = '') {
+      columnsContainer.innerHTML = '';
+      lastDetectedColumns = columns;
+
+      if (currentFilePreview) {
+        filePreviewContent.textContent = currentFilePreview;
+        filePreviewSection.style.display = 'block';
+      }
+
+      expectedFields.forEach(field => {
+        const div = document.createElement('div');
+
+        const label = document.createElement('label');
+        label.innerHTML = `<i class="${field.icon}"></i> ${field.label}`;
+        label.setAttribute('for', `map-${field.name}`);
+        label.title = field.description;
+
+        const select = document.createElement('select');
+        select.id = `map-${field.name}`;
+        select.name = field.name;
+        select.required = true;
+
+        const emptyOption = document.createElement('option');
+        emptyOption.value = '';
+        emptyOption.textContent = `-- Selecciona columna para ${field.label} --`;
+        select.appendChild(emptyOption);
+
+        columns.forEach((col, index) => {
+          const option = document.createElement('option');
+          option.value = col;
+          option.textContent = `Columna ${index + 1}: ${col}`;
+          
+          // Auto-selección inteligente
+          const colLower = col.toLowerCase();
+          const fieldLower = field.name.toLowerCase();
+          if (colLower.includes(fieldLower.replace('_', '')) || 
+              colLower.includes(fieldLower) ||
+              (field.name === 'COD_BARRA' && (colLower.includes('codigo') || colLower.includes('barcode'))) ||
+              (field.name === 'CANTIDAD' && (colLower.includes('cant') || colLower.includes('qty'))) ||
+              (field.name === 'TIENDA' && (colLower.includes('store') || colLower.includes('sucursal')))) {
+            option.selected = true;
+          }
+          
+          select.appendChild(option);
+        });
+
+        const helpText = document.createElement('small');
+        helpText.textContent = field.description;
+        helpText.style.color = '#6c757d';
+        helpText.style.fontSize = '0.85em';
+        helpText.style.marginTop = '4px';
+        helpText.style.display = 'block';
+
+        div.appendChild(label);
+        div.appendChild(select);
+        div.appendChild(helpText);
+        columnsContainer.appendChild(div);
+      });
+
+      mappingModal.classList.add('active');
+      
+      setTimeout(() => {
+        const firstSelect = columnsContainer.querySelector('select');
+        if (firstSelect) firstSelect.focus();
+      }, 300);
+    }
+
+    function closeMappingModal() {
+      mappingModal.classList.remove('active');
+      filePreviewSection.style.display = 'none';
+      currentFilePreview = '';
+    }
+
+    // Event listeners para el modal
+    mappingModal.addEventListener('click', (e) => {
+      if (e.target === mappingModal) {
+        closeMappingModal();
+        logContent.textContent += "\n❌ Mapeo cancelado por el usuario.";
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mappingModal.classList.contains('active')) {
+        closeMappingModal();
+        logContent.textContent += "\n❌ Mapeo cancelado (ESC).";
+      }
+    });
+
+    mappingCancel.addEventListener('click', () => {
+      closeMappingModal();
+      logContent.textContent += "\n❌ Mapeo cancelado por el usuario.";
+    });
+
+    mappingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const mappings = {};
+      let isValid = true;
+      let duplicates = [];
+
+      expectedFields.forEach(field => {
+        const value = document.getElementById(`map-${field.name}`).value;
+        if (!value) {
+          isValid = false;
+          document.getElementById(`map-${field.name}`).style.borderColor = '#e74c3c';
+        } else {
+          mappings[field.name] = value;
+          document.getElementById(`map-${field.name}`).style.borderColor = '';
+        }
+      });
+
+      const values = Object.values(mappings);
+      const uniqueValues = [...new Set(values)];
+      if (values.length !== uniqueValues.length) {
+        duplicates = values.filter((item, index) => values.indexOf(item) !== index);
+        isValid = false;
+      }
+
+      if (!isValid) {
+        if (duplicates.length > 0) {
+          alert(`Error: Las siguientes columnas están asignadas múltiples veces: ${duplicates.join(', ')}`);
+        } else {
+          alert('Por favor, asigna una columna a todos los campos requeridos.');
+        }
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('column_map', JSON.stringify(mappings));
+
+      if (!lastUploadedFiles || lastUploadedFiles.length === 0) {
+        alert('No hay archivos para reenviar.');
+        closeMappingModal();
+        return;
+      }
+      for (let file of lastUploadedFiles) {
+        formData.append('archivos_txt', file);
+      }
+
+      logContent.textContent += "\n⏳ Validando con mapeo personalizado...\n";
+      closeMappingModal();
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Validando...`;
+
+      try {
+        const res = await fetch('/subir_txt', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!res.ok) {
+          logContent.textContent += `❌ Error del servidor: ${res.status} ${res.statusText}\n`;
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-upload"></i> Subir Archivos`;
+          return;
+        }
+
+        const data = await res.json();
+        console.log('Respuesta del mapeo de columnas recibida');
+        
+        if (data.need_correction && data.invalid_items) {
+          // Códigos de barras inválidos detectados - abrir modal de corrección
+          logContent.textContent += data.logs ? data.logs.map(l => "📄 " + l).join('\n') + '\n' : "";
+          
+          try {
+            openCorrectionModal(data.invalid_items, data.original_filename || lastUploadedFiles[0]?.name || 'archivo_desconocido.txt');
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-upload"></i> Subir Archivos`;
+            // NO limpiar input.value aquí para mantener el archivo seleccionado
+            return; // Salir sin recargar la página
+          } catch (error) {
+            console.error('Error ejecutando openCorrectionModal:', error);
+            alert('Error abriendo modal de corrección: ' + error.message);
+          }
+        }
+        
+        // Si no hay correcciones necesarias, procesar normalmente
+        logContent.textContent += data.logs ? data.logs.map(l => "📄 " + l).join('\n') : "❌ No se recibió información de log.\n";
+        logBox.scrollTop = logBox.scrollHeight;
+        btn.innerHTML = `<i class="fas fa-check"></i> Subido`;
+        input.value = "";
+        
+        setTimeout(() => {
+          location.reload();
+        }, 2000);
+      } catch (err) {
+        logContent.textContent += "❌ Error al subir los archivos con mapeo.\n";
+        console.error(err);
+      }
+
+      btn.disabled = false;
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!input.files.length) return;
+
+      readFilePreview(input.files);
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Subiendo...`;
+      logBox.style.display = "block";
+      logContent.textContent = "⏳ Procesando archivos...\n";
+
+      const formData = new FormData();
+      for (let file of input.files) {
+        formData.append("archivos_txt", file);
+      }
+
+      try {
+        const res = await fetch("/subir_txt", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!res.ok) {
+          logContent.textContent = `❌ Error del servidor: ${res.status} ${res.statusText}`;
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-upload"></i> Subir Archivos`;
+          return;
+        }
+
+        const data = await res.json();
+        console.log('Respuesta del servidor recibida');
+        
+        logContent.textContent = "";
+
+        if (data.need_mapping) {
+          console.log('Mapeo de columnas requerido');
+          lastUploadedFiles = Array.from(input.files);
+          openMappingModal(data.columns_detected || [], input.files[0]?.name || '');
+          logContent.textContent += "⚠️ Formato desconocido detectado. Se requiere mapeo manual de columnas.\n";
+        } else if (data.need_correction && data.invalid_items) {
+          // Códigos de barras inválidos detectados - abrir modal de corrección
+          console.log('Abriendo modal de corrección de códigos inválidos');
+          logContent.textContent += data.logs ? data.logs.map(l => "📄 " + l).join('\n') + '\n' : "";
+          
+          try {
+            openCorrectionModal(data.invalid_items, data.original_filename || input.files[0]?.name || 'archivo_desconocido.txt');
+          } catch (error) {
+            console.error('Error abriendo modal de corrección:', error);
+            alert('Error abriendo modal de corrección: ' + error.message);
+          }
+        } else if (data.logs && Array.isArray(data.logs)) {
+          for (let linea of data.logs) {
+            logContent.textContent += "📄 " + linea + "\n";
+          }
+          logBox.scrollTop = logBox.scrollHeight;
+          
+          setTimeout(() => {
+            location.reload();
+          }, 2000);
+        } else {
+          console.warn('Respuesta del servidor no reconocida');
+          logContent.textContent = "❌ No se recibió información de log.";
+        }
+
+        btn.innerHTML = `<i class="fas fa-upload"></i> Subir Archivos`;
+        if (!data.need_mapping) input.value = "";
+      } catch (err) {
+        logContent.textContent = "❌ Error al subir los archivos.";
+        console.error(err);
+      }
+
+      btn.disabled = false;
+    });
+
+    // ========== FUNCIONES PARA MODAL DE CORRECCIÓN ==========
+
+    // Función para abrir el modal de corrección con códigos inválidos
+    function openCorrectionModal(invalidItems, originalFilename) {
+      // Validar parámetros
+      if (!invalidItems || !Array.isArray(invalidItems) || invalidItems.length === 0) {
+        console.error('No se proporcionaron elementos inválidos válidos');
+        alert('❌ Error: No hay elementos para corregir.');
+        return;
+      }
+      
+      if (!correctionModal) {
+        console.error('Modal de corrección no encontrado en el DOM');
+        alert('❌ Error: Modal de corrección no disponible.');
+        return;
+      }
+      
+      if (!invalidItemsContainer) {
+        console.error('Contenedor de elementos inválidos no encontrado');
+        alert('❌ Error: Contenedor de corrección no disponible.');
+        return;
+      }
+      
+      currentInvalidItems = invalidItems;
+      currentOriginalFilename = originalFilename || 'archivo_desconocido.txt';
+      
+      // Limpiar contenedor
+      invalidItemsContainer.innerHTML = '';
+      
+      // Generar elementos para cada código inválido
+      invalidItems.forEach((item, index) => {
+        
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'invalid-item';
+        itemDiv.innerHTML = `
+          <div class="invalid-item-header">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Línea ${item.line_number || 'N/A'}</span>
+          </div>
+          <div class="invalid-item-info">
+            <div>
+              <strong>Código actual:</strong><br>
+              <span>${item.barcode || 'N/A'}</span>
+            </div>
+            <div>
+              <strong>Cantidad:</strong><br>
+              <span>${item.quantity || 'N/A'}</span>
+            </div>
+            <div>
+              <strong>Ubicación:</strong><br>
+              <span>${item.location_original || item.location || 'N/A'}</span>
+            </div>
+            <div>
+              <strong>Nuevo código:</strong><br>
+              <input 
+                type="text" 
+                class="correction-input" 
+                data-index="${index}" 
+                placeholder="Ingresa el código correcto"
+                value="${item.barcode || ''}"
+              >
+            </div>
+          </div>
+        `;
+        invalidItemsContainer.appendChild(itemDiv);
+      });
+      
+      // Mostrar el modal
+      correctionModal.style.display = 'flex';
+      correctionModal.style.visibility = 'visible';
+      correctionModal.style.opacity = '1';
+      correctionModal.classList.add('active');
+      
+      // Agregar mensaje de log
+      if (logContent) {
+        logContent.textContent += `Modal de corrección abierto con ${invalidItems.length} elementos para corregir.\n`;
+        if (logBox) logBox.scrollTop = logBox.scrollHeight;
+      }
+    }
+
+    // Función para cerrar el modal de corrección
+    function closeCorrectionModal() {
+      correctionModal.classList.remove('active');
+      correctionModal.style.display = 'none';
+      currentInvalidItems = [];
+      currentOriginalFilename = '';
+    }
+
+    // Event listeners para el modal de corrección
+    if (correctionClose) {
+      correctionClose.addEventListener('click', closeCorrectionModal);
+    }
+
+    if (correctionModal) {
+      correctionModal.addEventListener('click', (e) => {
+        if (e.target === correctionModal) {
+          closeCorrectionModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && correctionModal && correctionModal.classList.contains('active')) {
+        closeCorrectionModal();
+      }
+    });
+
+    // Función para continuar sin elementos inválidos
+    if (continueWithoutInvalid) {
+      continueWithoutInvalid.addEventListener('click', async () => {
+        closeCorrectionModal();
+        
+        // Simplemente cerramos el modal
+        logContent.textContent += "⚠️ Procesamiento cancelado. Se omitieron los códigos inválidos.\n";
+        logBox.scrollTop = logBox.scrollHeight;
+      });
+    }
+
+    // Función para aplicar correcciones
+    if (applyCorrections) {
+      applyCorrections.addEventListener('click', async () => {
+        console.log('Iniciando aplicación de correcciones');
+        
+        const corrections = {};
+        const inputs = document.querySelectorAll('.correction-input');
+        
+          // Procesar correcciones en lote
+          inputs.forEach((input, idx) => {
+          const index = parseInt(input.dataset.index);
+          const newBarcode = input.value.trim();
+          const originalItem = currentInvalidItems[index];
+          
+          
+          if (newBarcode && originalItem && newBarcode !== originalItem.barcode) {
+            const correctionKey = `row_${originalItem.line_number}`;
+            corrections[correctionKey] = {
+              old_barcode: originalItem.barcode,
+              new_barcode: newBarcode,
+              quantity: originalItem.quantity,
+              location: originalItem.location || originalItem.location_original
+            };
+          }
+        });
+        
+        if (Object.keys(corrections).length === 0) {
+          alert('No se han realizado correcciones válidas.');
+          return;
+        }
+
+        closeCorrectionModal();
+        
+        // Mostrar progreso
+        logContent.textContent += `⏳ Aplicando ${Object.keys(corrections).length} correcciones...\n`;
+        logBox.scrollTop = logBox.scrollHeight;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Corrigiendo...`;
+
+        try {
+          const payload = {
+            corrections: corrections,
+            original_file: currentOriginalFilename
+          };
+          
+          console.log('Enviando correcciones al servidor');
+          
+          const response = await fetch('/api/fix_barcodes', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`Error del servidor: ${response.status}`);
+          }
+
+          const result = await response.json();
+          console.log('Correcciones procesadas por el servidor');
+          
+          if (result.success) {
+            logContent.textContent += `✅ Correcciones aplicadas exitosamente.\n`;
+            logContent.textContent += `📄 ${result.transfers_created || 0} transferencias creadas.\n`;
+            
+            // Recargar la página después de un pequeño delay
+            setTimeout(() => {
+              location.reload();
+            }, 3000);
+          } else {
+            logContent.textContent += `❌ Error aplicando correcciones: ${result.message}\n`;
+          }
+
+        } catch (error) {
+          console.error('Error aplicando correcciones:', error);
+          logContent.textContent += `❌ Error: ${error.message}\n`;
+        } finally {
+          logBox.scrollTop = logBox.scrollHeight;
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-upload"></i> Subir Archivos`;
+        }
+      });
+    }
+
+    // ========== FIN FUNCIONES PARA MODAL DE CORRECCIÓN ==========
+
+    // Agregar estilos de animación
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .historial-row {
+        animation-fill-mode: both;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

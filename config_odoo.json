@@ -1,0 +1,17 @@
+{
+  "connection": {
+    "url": "",
+    "database": "",
+    "username": "",
+    "password": ""
+  },
+  "settings": {
+    "warehouse_location_id": 1,
+    "monitored_locations": [],
+    "low_stock_threshold": 10,
+    "analysis_period_days": 30,
+    "cache_duration_minutes": 15
+  },
+  "last_sync": null,
+  "connection_status": "disconnected"
+}
